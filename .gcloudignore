@@ -1,0 +1,7 @@
+.git
+.env
+.env.local
+_to_delete/
+data/raw/
+node_modules/
+.vercel/

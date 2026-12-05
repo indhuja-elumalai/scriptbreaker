@@ -150,7 +150,11 @@ npm run eval              # benchmark → public/data/metrics.json
 ```
 
 ## Deploy
-Import the repo on Vercel → Framework "Other" → Output directory `public` → add `GEMINI_API_KEY` → Deploy.
+**Google Cloud Run** (container, zero dependencies):
+```bash
+gcloud run deploy scriptbreaker --source . --region asia-south1 --allow-unauthenticated --set-env-vars GEMINI_API_KEY=YOUR_KEY
+```
+**Vercel** (alternative): Import the repo on Vercel → Framework "Other" → Output directory `public` → add `GEMINI_API_KEY` → Deploy.
 
 ## Limitations (honest)
 - The test conversations are hand-written from public scam reports, not real call recordings; real calls are noisier.
