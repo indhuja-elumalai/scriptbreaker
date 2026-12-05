@@ -125,6 +125,8 @@ Import the repo on Vercel → Framework "Other" → Output directory `public` �
 - ScriptBreaker helps you spot a scam. It isn't a police or bank service. If money was lost, call **1930** immediately.
 
 ## Roadmap
+- Native Android companion: with the user's permission, read the latest call from the call log and check the number automatically (websites can't access call logs).
+- AI scam-baiting agent: call back confirmed scam numbers with a voice agent to waste scammers' time and collect evidence for police (needs telephony and legal review).
 - Plug the same engine into Android's call screening for automatic protection on calls from unknown numbers.
 - Hindi, Kannada, Tamil and other Indian languages.
 - Bank and telecom partners: share live script-stage alerts so a transfer can be paused while the "hook" is in progress.
