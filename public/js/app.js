@@ -211,7 +211,7 @@ function checkMessage(raw) {
 const q = {
   sheet: $('sheet'), verdict: $('s-verdict'), next: $('s-next'), nextLabel: $('s-next-label'), hit: $('s-hit'),
   alert: $('s-alert'), alertT: $('s-alert-t'), call: $('s-1930'), number: $('s-number'), verify: $('s-verify'),
-  lang: $('q-lang'), title: $('q-title'), lostBtn: $('q-lost-btn'), lost: $('q-lost'), lostPanel: $('q-lost-panel'), lostTitle: $('q-lost-title'),
+  lang: $('q-lang'), title: $('q-title'), close: $('s-close'), say: $('q-say'), sayT: $('q-say-t'), heard: $('q-heard'), lostBtn: $('q-lost-btn'), lost: $('q-lost'), lostPanel: $('q-lost-panel'), lostTitle: $('q-lost-title'),
 };
 const quickButtons = [...document.querySelectorAll('.quick-btn')];
 const t = () => STRINGS[getLang()] ?? STRINGS.en;
@@ -229,6 +229,7 @@ function applyQuickLang() {
   q.lost.textContent = s.lost;
   q.lostTitle.textContent = s.lostTitle;
   q.hit.textContent = s.hit;
+  q.sayT.textContent = s.say;
   if (state.result && state.mode === 'quick') renderSheet(state.result, state.result.verdict);
 }
 
@@ -242,8 +243,11 @@ function familyAlertHref() {
 
 function renderSheet(result, prevVerdict) {
   const s = t();
+  const wasMin = q.sheet.classList.contains('min');
   q.sheet.hidden = false;
   q.sheet.className = `sheet ${result.verdict}`;
+  // Stay minimised only if nothing got worse; a new danger always re-opens the panel.
+  if (wasMin && result.verdict === prevVerdict) q.sheet.classList.add('min');
   q.verdict.textContent = s[result.verdict] ?? s.watch;
   q.next.textContent = getLang() === 'en' ? result.next_move : (s.stage[result.next_stage] ?? result.next_move);
   if (result.prediction_hit && result.verdict !== 'safe') q.hit.hidden = false;
@@ -253,7 +257,40 @@ function renderSheet(result, prevVerdict) {
   if (result.verdict !== prevVerdict && result.verdict !== 'safe') speak(`${q.verdict.textContent} ${q.next.textContent}`, getLang());
 }
 
+let sayRec = null;
+function sayIt() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { q.heard.hidden = false; q.heard.textContent = 'Voice needs Google Chrome. Please tap the buttons above.'; return; }
+  if (sayRec) { sayRec.stop(); return; }
+  const rec = new SR();
+  rec.lang = LANGS[getLang()]?.speech ?? 'en-IN';
+  rec.interimResults = true;
+  rec.continuous = false;
+  q.say.classList.add('on');
+  q.sayT.textContent = t().listening;
+  q.heard.hidden = false;
+  q.heard.textContent = '';
+  rec.onresult = (e) => {
+    const r = e.results[e.results.length - 1];
+    q.heard.textContent = `"${maskPII(r[0].transcript)}"`;
+    if (r.isFinal) {
+      state.turns.push({ speaker: 'caller', text: maskPII(r[0].transcript).slice(0, 600) });
+      requestAnalysis();
+    }
+  };
+  rec.onerror = (e) => {
+    q.heard.textContent = e.error === 'not-allowed'
+      ? 'Microphone blocked. Please tap the buttons above.'
+      : 'Could not hear clearly. Try again, or tap the buttons above.';
+  };
+  rec.onend = () => { sayRec = null; q.say.classList.remove('on'); q.sayT.textContent = t().say; };
+  sayRec = rec;
+  rec.start();
+}
+
 function resetQuick() {
+  q.heard.hidden = true;
+  q.sheet.classList.remove('min');
   quickButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
   q.sheet.hidden = true;
   q.hit.hidden = true;
@@ -264,11 +301,25 @@ function resetQuick() {
 quickButtons.forEach((b) => b.addEventListener('click', () => {
   const on = b.getAttribute('aria-pressed') !== 'true';
   b.setAttribute('aria-pressed', String(on));
-  const lines = quickButtons.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => ({ speaker: 'caller', text: x.dataset.line }));
+  const quickLines = new Set(quickButtons.map((x) => x.dataset.line));
+  const spoken = state.turns.filter((tn) => !quickLines.has(tn.text));
+  const lines = [...quickButtons.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => ({ speaker: 'caller', text: x.dataset.line })), ...spoken];
   state.turns = lines;
   if (!lines.length) { q.sheet.hidden = true; q.hit.hidden = true; state.result = null; state.previous = null; return; }
   requestAnalysis();
 }));
+q.say.addEventListener('click', sayIt);
+q.close.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const min = q.sheet.classList.toggle('min');
+  q.close.setAttribute('aria-expanded', String(!min));
+  q.close.setAttribute('aria-label', min ? 'Show result' : 'Minimise result');
+});
+q.sheet.addEventListener('click', () => {
+  if (!q.sheet.classList.contains('min')) return;
+  q.sheet.classList.remove('min');
+  q.close.setAttribute('aria-expanded', 'true');
+});
 q.lang.addEventListener('change', () => { setLang(q.lang.value); applyQuickLang(); });
 q.number.addEventListener('input', () => { q.alert.href = familyAlertHref(); });
 q.lostBtn.addEventListener('click', () => {

@@ -111,6 +111,8 @@
           <button type="button" class="quick-btn" aria-pressed="false" data-k="b5" data-line="Transfer money now, pay a fine or send the money to this account."><span aria-hidden="true">💸</span><b>Send money</b></button>
           <button type="button" class="quick-btn" aria-pressed="false" data-k="b6" data-line="Share the OTP and your Aadhaar and bank details, and install this app."><span aria-hidden="true">🔢</span><b>OTP, Aadhaar or an app</b></button>
         </div>
+        <button type="button" class="say-btn" id="q-say"><span aria-hidden="true">🎙️</span> <span id="q-say-t">Or say it in your own words</span></button>
+        <p class="say-heard" id="q-heard" hidden></p>
         <button type="button" class="lost-link" id="q-lost-btn">🆘 <span id="q-lost">Clicked a link, shared an OTP or paid?</span></button>
         <div class="lost" id="q-lost-panel" hidden>
           <p class="lost-title" id="q-lost-title">Act now. The first hour matters most.</p>
@@ -128,6 +130,7 @@
         <div class="sheet-top">
           <span class="sheet-dot" aria-hidden="true"></span>
           <p class="sheet-verdict" id="s-verdict">No danger signs yet</p>
+          <button type="button" class="sheet-close" id="s-close" aria-label="Minimise result" aria-expanded="true">▾</button>
         </div>
         <p class="sheet-next"><span id="s-next-label">Next they will say</span>: <b id="s-next"></b></p>
         <p class="sheet-hit" id="s-hit" hidden>✓ Predicted. This is a scam script.</p>

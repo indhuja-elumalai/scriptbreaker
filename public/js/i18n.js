@@ -21,6 +21,7 @@ export const STRINGS = {
     lost: 'Clicked a link, shared an OTP or paid?', number: 'Number that called you (optional)',
     lostTitle: 'Act now. The first hour matters most.',
     hit: '✓ Predicted. This is a scam script.',
+    say: 'Or say it in your own words', listening: 'Listening… speak now',
     stage: {
       authority: 'They will claim to be police, a bank or a relative.',
       fear: 'They will accuse you or scare you, and rush you.',
@@ -38,6 +39,7 @@ export const STRINGS = {
     lost: 'लिंक दबाया, OTP बताया या पैसे भेजे?', number: 'किस नंबर से कॉल आया (वैकल्पिक)',
     lostTitle: 'अभी कदम उठाएँ। पहला घंटा सबसे ज़रूरी है।',
     hit: '✓ पहले ही बता दिया था। यह धोखे की स्क्रिप्ट है।',
+    say: 'या अपने शब्दों में बोलें', listening: 'सुन रहे हैं… अब बोलें',
     stage: {
       authority: 'वे ख़ुद को पुलिस, बैंक या रिश्तेदार बताएँगे।',
       fear: 'वे आप पर इल्ज़ाम लगाएँगे, डराएँगे और जल्दी करवाएँगे।',
@@ -55,6 +57,7 @@ export const STRINGS = {
     lost: 'ಲಿಂಕ್ ಒತ್ತಿದಿರಾ, OTP ಹೇಳಿದಿರಾ ಅಥವಾ ಹಣ ಕಳುಹಿಸಿದಿರಾ?', number: 'ಕರೆ ಬಂದ ನಂಬರ್ (ಐಚ್ಛಿಕ)',
     lostTitle: 'ಈಗಲೇ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ. ಮೊದಲ ಗಂಟೆ ಮುಖ್ಯ.',
     hit: '✓ ಮೊದಲೇ ಹೇಳಿದ್ದೆವು. ಇದು ಮೋಸದ ಸ್ಕ್ರಿಪ್ಟ್.',
+    say: 'ಅಥವಾ ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ', listening: 'ಕೇಳುತ್ತಿದ್ದೇವೆ… ಈಗ ಮಾತನಾಡಿ',
     stage: {
       authority: 'ಅವರು ಪೊಲೀಸ್, ಬ್ಯಾಂಕ್ ಅಥವಾ ಸಂಬಂಧಿ ಎಂದು ಹೇಳುತ್ತಾರೆ.',
       fear: 'ಅವರು ನಿಮ್ಮನ್ನು ಹೆದರಿಸಿ ಅವಸರ ಮಾಡುತ್ತಾರೆ.',
@@ -72,6 +75,7 @@ export const STRINGS = {
     lost: 'லிங்கைத் தட்டினீர்களா, OTP சொன்னீர்களா, பணம் அனுப்பினீர்களா?', number: 'அழைத்த எண் (விருப்பம்)',
     lostTitle: 'உடனே செயல்படுங்கள். முதல் ஒரு மணி நேரம் முக்கியம்.',
     hit: '✓ முன்பே சொன்னோம். இது மோசடி ஸ்கிரிப்ட்.',
+    say: 'அல்லது உங்கள் வார்த்தைகளில் சொல்லுங்கள்', listening: 'கேட்கிறோம்… இப்போது பேசுங்கள்',
     stage: {
       authority: 'அவர்கள் போலீஸ், வங்கி அல்லது உறவினர் என்று சொல்வார்கள்.',
       fear: 'உங்களை மிரட்டி அவசரப்படுத்துவார்கள்.',
