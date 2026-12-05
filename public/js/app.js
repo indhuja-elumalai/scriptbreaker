@@ -61,6 +61,16 @@ function renderResult(result) {
   const prevVerdict = state.result?.verdict;
   state.result = result;
   el.verdict.className = `verdict verdict-${result.verdict}`;
+  if (result.verdict !== prevVerdict) {
+    el.verdict.classList.remove('bump');
+    void el.verdict.offsetWidth; // restart animation
+    el.verdict.classList.add('bump');
+  }
+  if (el.predictText.textContent !== result.next_move) {
+    el.predictText.classList.remove('swap');
+    void el.predictText.offsetWidth;
+    el.predictText.classList.add('swap');
+  }
   const labels = state.mode === 'message' ? MESSAGE_VERDICT_TEXT : VERDICT_TEXT;
   el.verdictLabel.textContent = labels[result.verdict] ?? labels.watch;
   el.verdictWhy.textContent = `${result.why} ${result.advice}`.trim();
@@ -72,7 +82,7 @@ function renderResult(result) {
   const msg = `I am getting ${what} (${SCAM_TYPE_LABEL[result.scam_type] ?? 'possible scam'}). ScriptBreaker says: ${result.why} Please call me now.`;
   const g = loadGuardian();
   el.family.href = `https://wa.me/${g?.phone ?? ''}?text=${encodeURIComponent(msg)}`;
-  el.family.textContent = g?.name ? `💬 Alert ${g.name} now` : '💬 Tell my family';
+  el.family.textContent = g?.name ? `Alert ${g.name} now` : 'Tell my family';
 
   if (result.prediction_hit && result.verdict !== 'safe') {
     el.hit.hidden = false;
@@ -311,6 +321,35 @@ async function loadMetrics() {
   } catch { /* benchmark not generated yet */ }
 }
 
+async function loadRealMetrics() {
+  try {
+    const res = await fetch('/data/real-metrics.json');
+    if (!res.ok) return;
+    const r = await res.json();
+    const o = r.offline_engine;
+    $('real-lead').textContent = `On a public dataset, ${r.dataset}: ${o.n.toLocaleString('en-IN')} labelled phone conversations replayed turn by turn.`;
+    const cards = [
+      [pct(o.accuracy), 'accuracy'],
+      [pct(o.recall), 'of scams caught'],
+      [pct(o.precision), 'of warnings were real scams'],
+      [pct(o.false_alarm_rate), 'false alarms on genuine calls'],
+    ];
+    if (r.gemini_sample) cards.push([pct(r.gemini_sample.accuracy), `Gemini accuracy on a ${r.gemini_sample.n}-call sample`]);
+    $('real-metrics').innerHTML = cards.map(([v, l]) => `<div class="metric"><span class="metric-value">${v}</span><span class="metric-label">${l}</span></div>`).join('');
+    $('real-proof').hidden = false;
+    $('proof').hidden = false;
+  } catch { /* not generated */ }
+}
+
+/* ---------------- Motion helpers ---------------- */
+
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+const io = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 })
+  : null;
+document.querySelectorAll('.reveal').forEach((n) => (io ? io.observe(n) : n.classList.add('in')));
+
 /* ---------------- Wire up ---------------- */
 
 $('btn-listen').addEventListener('click', startListening);
@@ -357,6 +396,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el.sess
 renderTracker(null);
 loadReplays();
 loadMetrics();
+loadRealMetrics();
 
 // Entry points: home-screen icon (?mode=listen), shortcut (?mode=message), or Android share sheet (?text=…).
 const params = new URLSearchParams(window.location.search);

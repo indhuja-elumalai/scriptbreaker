@@ -4,11 +4,14 @@
   "description": "Know the scammer's next line before they say it. Real-time scam script tracking with next-move prediction, powered by Gemini.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node dev-server.mjs",
     "test": "node --test tests/*.test.js",
-    "eval": "node eval/run-eval.mjs"
+    "eval": "node eval/run-eval.mjs",
+    "eval:real": "node eval/run-real.mjs"
   },
   "license": "MIT"
 }

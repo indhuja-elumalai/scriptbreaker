@@ -6,7 +6,7 @@ ScriptBreaker listens to a suspicious call (or reads a suspicious SMS/WhatsApp m
 
 Built for **PromptWars × Quad Bengaluru: Fraud Shield: Fighting AI-Powered Scams**. Stage: **The hook**. We break the trust-and-panic phase (official names, AI-cloned voices, threats, deadlines, "stay on the line and keep it secret") while it is happening, and the message check also catches the first contact.
 
-🔗 **Live:** _add your Vercel URL here_ · Free · No sign-up · Works on any phone browser
+🔗 **Live:** https://scriptbreaker-gilt.vercel.app · Free · No sign-up · Works on any phone browser
 
 ---
 
@@ -51,6 +51,18 @@ The offline keyword engine is ScriptBreaker's safety net: it answers in under a 
 
 Reproduce: `npm run eval` writes `public/data/metrics.json`, which the live site displays.
 
+### On a public dataset
+We also ran the engine on **[BothBosu/Scammer-Conversation](https://huggingface.co/datasets/BothBosu/Scammer-Conversation)** (Hugging Face): **1,000 labelled phone conversations** (524 scams, 476 genuine), each replayed turn by turn. Reproduce with `npm run eval:real`.
+
+| Measure | Offline engine |
+|---|---|
+| Accuracy | **95.1%** |
+| Scams caught (recall) | **90.6%** (475 / 524) |
+| Warnings that were real scams (precision) | **100%** |
+| False alarms on genuine calls | **0%** (0 / 476) |
+
+Honest notes: the first run had 79% false alarms, caused by a single keyword (the word "fine", as in "I'm fine"). We restricted it to "pay a fine" and re-ran. The dataset's genuine conversations are mostly casual chats, so they're easier to clear than a real bank call; our own India test set above includes harder genuine calls for that reason.
+
 ## Architecture
 ```
 Browser (public/)                              Vercel function (api/analyze.js)
@@ -61,6 +73,7 @@ Browser (public/)                              Vercel function (api/analyze.js)
 ```
 - **Google Gemini** (`gemini-2.5-flash` / `gemini-flash-latest`) with a system prompt and a strict **responseSchema**, so the UI never parses free text. Returns `{stage, stages_seen, tactics, scam_type, verdict, risk, next_stage, next_move, prediction_hit, why, advice}`.
 - **Zero runtime dependencies.** Plain HTML/CSS/JS, Node's built-in `fetch`, the built-in test runner, no build step.
+- **Hybrid, quota-friendly:** the offline engine screens every line instantly; Gemini is called only when there's a warning sign (or every third line as a safety check), and repeated transcripts are cached. That cuts API usage by more than half and keeps answers fast.
 - **Never silent:** if Gemini is slow, rate-limited or down, the rule engine answers in under a millisecond.
 - Demo replays use precomputed Gemini results, so they're instant and use no API quota.
 

@@ -35,3 +35,8 @@ test('falls back to rules when no API key is set', async () => {
   assert.equal(r.fallback_reason, 'ai_unavailable');
   assert.notEqual(r.verdict, 'safe');
 });
+
+test('harmless first lines are screened offline without calling the AI', async () => {
+  const r = await analyze({ turns: [{ speaker: 'caller', text: 'Hi, this is your grocery delivery.' }] }, { apiKey: 'unused' });
+  assert.equal(r.source, 'rules_screen');
+});

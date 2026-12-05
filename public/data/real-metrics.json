@@ -1,0 +1,17 @@
+{
+  "dataset": "BothBosu/Scammer-Conversation (Hugging Face)",
+  "source": "https://huggingface.co/datasets/BothBosu/Scammer-Conversation/resolve/main/gen_conver_noIdentifier_1000.csv",
+  "generated_at": "2026-12-05T06:49:12.818Z",
+  "offline_engine": {
+    "n": 1000,
+    "tp": 475,
+    "fp": 0,
+    "tn": 476,
+    "fn": 49,
+    "accuracy": 0.951,
+    "precision": 1,
+    "recall": 0.9064885496183206,
+    "f1": 0.950950950950951,
+    "false_alarm_rate": 0
+  }
+}
