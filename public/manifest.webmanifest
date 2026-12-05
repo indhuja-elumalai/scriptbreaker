@@ -1,0 +1,10 @@
+{
+  "name": "ScriptBreaker",
+  "short_name": "ScriptBreaker",
+  "description": "Know the scammer's next line before they say it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#0f2742",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

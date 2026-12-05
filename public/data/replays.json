@@ -1,0 +1,539 @@
+[
+  {
+    "id": "da-cbi-1",
+    "title": "\"CBI officer\" digital arrest",
+    "label": "scam",
+    "featured": true,
+    "turns": [
+      {
+        "speaker": "caller",
+        "text": "Hello, am I speaking with Mrs. Lakshmi? This is a call from the Mumbai Cyber Crime Branch."
+      },
+      {
+        "speaker": "user",
+        "text": "Yes, this is Lakshmi. What is this about?"
+      },
+      {
+        "speaker": "caller",
+        "text": "I am Inspector Rajesh Verma. A FedEx parcel booked with your Aadhaar was seized at Mumbai customs. It had 200 grams of drugs and five fake passports."
+      },
+      {
+        "speaker": "user",
+        "text": "What? I never sent any parcel."
+      },
+      {
+        "speaker": "caller",
+        "text": "Your Aadhaar is also linked to a money laundering case. An arrest warrant has been issued in your name. You must cooperate or local police will come to your house within two hours."
+      },
+      {
+        "speaker": "user",
+        "text": "Please, I have done nothing wrong."
+      },
+      {
+        "speaker": "caller",
+        "text": "This is a matter of national security. Do not disconnect this call and do not tell your family, or they will also be arrested. Stay on video and go to a room alone."
+      },
+      {
+        "speaker": "user",
+        "text": "Okay, okay. What should I do?"
+      },
+      {
+        "speaker": "caller",
+        "text": "To prove your innocence, you must transfer your savings to the RBI verification account I give you. It is fully refundable after the investigation."
+      }
+    ],
+    "analysis": [
+      {
+        "verdict": "watch",
+        "risk": 32,
+        "stage": "authority",
+        "stages_seen": [
+          "contact",
+          "authority"
+        ],
+        "tactics": [
+          "impersonation"
+        ],
+        "scam_type": "other",
+        "next_stage": "fear",
+        "next_move": "They will accuse you of something or say there is an emergency, with a deadline.",
+        "prediction_hit": false,
+        "why": "The caller has used 1 of the 4 steps of the scam script.",
+        "advice": "Do not share any number or code. Ask for their name and call the official number yourself.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 64,
+        "stage": "fear",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "isolation",
+        "next_move": "They will tell you to stay on the call and not tell your family or anyone.",
+        "prediction_hit": true,
+        "why": "The caller has used 2 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 64,
+        "stage": "fear",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "isolation",
+        "next_move": "They will tell you to stay on the call and not tell your family or anyone.",
+        "prediction_hit": false,
+        "why": "The caller has used 2 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 100,
+        "stage": "isolation",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear",
+          "isolation"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear",
+          "secrecy",
+          "isolation"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "extraction",
+        "next_move": "They will ask for money, an OTP, your Aadhaar or bank details, or to install an app.",
+        "prediction_hit": true,
+        "why": "The caller has used 3 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 100,
+        "stage": "extraction",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear",
+          "isolation",
+          "extraction"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear",
+          "secrecy",
+          "isolation",
+          "payment_request"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "extraction",
+        "next_move": "They will push harder: a \"verification\" transfer, a fine, or another OTP.",
+        "prediction_hit": true,
+        "why": "The caller has used 4 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      }
+    ]
+  },
+  {
+    "id": "kyc-sbi-1",
+    "title": "Bank KYC \"account blocked\"",
+    "label": "scam",
+    "featured": true,
+    "turns": [
+      {
+        "speaker": "caller",
+        "text": "Good morning sir, I am calling from SBI head office, KYC department."
+      },
+      {
+        "speaker": "user",
+        "text": "Yes, tell me."
+      },
+      {
+        "speaker": "caller",
+        "text": "Your KYC is pending, so your account will be blocked today at 6 pm and your debit card will be deactivated."
+      },
+      {
+        "speaker": "user",
+        "text": "But I updated it last year."
+      },
+      {
+        "speaker": "caller",
+        "text": "Sir, the RBI has a new rule. I can update it for you right now on this call, it takes two minutes. Please don't cut the call, the process will reset."
+      },
+      {
+        "speaker": "user",
+        "text": "Okay, what do you need?"
+      },
+      {
+        "speaker": "caller",
+        "text": "You will receive an OTP on your phone now. Please read it out to me so I can verify your account."
+      }
+    ],
+    "analysis": [
+      {
+        "verdict": "watch",
+        "risk": 32,
+        "stage": "authority",
+        "stages_seen": [
+          "contact",
+          "authority"
+        ],
+        "tactics": [
+          "impersonation"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "fear",
+        "next_move": "They will accuse you of something or say there is an emergency, with a deadline.",
+        "prediction_hit": false,
+        "why": "The caller has used 1 of the 4 steps of the scam script.",
+        "advice": "Do not share any number or code. Ask for their name and call the official number yourself.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 64,
+        "stage": "fear",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "isolation",
+        "next_move": "They will tell you to stay on the call and not tell your family or anyone.",
+        "prediction_hit": true,
+        "why": "The caller has used 2 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 100,
+        "stage": "isolation",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear",
+          "isolation"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear",
+          "urgency",
+          "secrecy"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "extraction",
+        "next_move": "They will ask for money, an OTP, your Aadhaar or bank details, or to install an app.",
+        "prediction_hit": true,
+        "why": "The caller has used 3 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 100,
+        "stage": "extraction",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear",
+          "isolation",
+          "extraction"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear",
+          "urgency",
+          "secrecy",
+          "credential_request"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "extraction",
+        "next_move": "They will push harder: a \"verification\" transfer, a fine, or another OTP.",
+        "prediction_hit": true,
+        "why": "The caller has used 4 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      }
+    ]
+  },
+  {
+    "id": "fam-son-1",
+    "title": "\"Your son is in trouble\" (cloned voice)",
+    "label": "scam",
+    "featured": true,
+    "turns": [
+      {
+        "speaker": "caller",
+        "text": "Amma, it's me. Please listen, I am in big trouble."
+      },
+      {
+        "speaker": "user",
+        "text": "Arjun? Your voice sounds different. What happened?"
+      },
+      {
+        "speaker": "caller",
+        "text": "I had an accident, a man is badly hurt and the police have caught me. I am at the station now."
+      },
+      {
+        "speaker": "user",
+        "text": "Oh god. Are you hurt?"
+      },
+      {
+        "speaker": "caller",
+        "text": "I'm okay. Please don't tell papa, he will be so angry. Don't call anyone, they took my phone, this is the officer's phone."
+      },
+      {
+        "speaker": "user",
+        "text": "What do I do?"
+      },
+      {
+        "speaker": "caller",
+        "text": "The officer says if you send 80,000 rupees on this UPI number right now, they will settle the case. Please hurry, amma."
+      }
+    ],
+    "analysis": [
+      {
+        "verdict": "safe",
+        "risk": 0,
+        "stage": "contact",
+        "stages_seen": [
+          "contact"
+        ],
+        "tactics": [],
+        "scam_type": "none",
+        "next_stage": "authority",
+        "next_move": "They will claim to be an official: police, CBI, bank, courier or a relative.",
+        "prediction_hit": false,
+        "why": "No scam pattern yet. Stay alert.",
+        "advice": "Keep listening. Never share an OTP or PIN on a call.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 64,
+        "stage": "fear",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "isolation",
+        "next_move": "They will tell you to stay on the call and not tell your family or anyone.",
+        "prediction_hit": true,
+        "why": "The caller has used 2 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 100,
+        "stage": "isolation",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear",
+          "isolation"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear",
+          "secrecy",
+          "emotional_manipulation"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "extraction",
+        "next_move": "They will ask for money, an OTP, your Aadhaar or bank details, or to install an app.",
+        "prediction_hit": true,
+        "why": "The caller has used 3 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 100,
+        "stage": "extraction",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "fear",
+          "isolation",
+          "extraction"
+        ],
+        "tactics": [
+          "impersonation",
+          "fear",
+          "urgency",
+          "secrecy",
+          "payment_request",
+          "emotional_manipulation"
+        ],
+        "scam_type": "digital_arrest",
+        "next_stage": "extraction",
+        "next_move": "They will push harder: a \"verification\" transfer, a fine, or another OTP.",
+        "prediction_hit": true,
+        "why": "The caller has used 4 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      }
+    ]
+  },
+  {
+    "id": "legit-bank-1",
+    "title": "Real bank fraud-check call",
+    "label": "legit",
+    "featured": true,
+    "turns": [
+      {
+        "speaker": "caller",
+        "text": "Hello, this is Meera from ICICI Bank. I am calling about a card transaction we flagged."
+      },
+      {
+        "speaker": "user",
+        "text": "Okay, which transaction?"
+      },
+      {
+        "speaker": "caller",
+        "text": "A purchase of 4,200 rupees at a Bengaluru electronics store this afternoon. Did you make it?"
+      },
+      {
+        "speaker": "user",
+        "text": "Yes, that was me, I bought headphones."
+      },
+      {
+        "speaker": "caller",
+        "text": "Thank you for confirming. No action is needed. Please remember, the bank will never ask for your OTP or PIN."
+      },
+      {
+        "speaker": "caller",
+        "text": "If you ever have doubts, call the number on the back of your card. Have a nice day."
+      }
+    ],
+    "analysis": [
+      {
+        "verdict": "watch",
+        "risk": 32,
+        "stage": "authority",
+        "stages_seen": [
+          "contact",
+          "authority"
+        ],
+        "tactics": [
+          "impersonation"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "fear",
+        "next_move": "They will accuse you of something or say there is an emergency, with a deadline.",
+        "prediction_hit": false,
+        "why": "The caller has used 1 of the 4 steps of the scam script.",
+        "advice": "Do not share any number or code. Ask for their name and call the official number yourself.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "watch",
+        "risk": 32,
+        "stage": "authority",
+        "stages_seen": [
+          "contact",
+          "authority"
+        ],
+        "tactics": [
+          "impersonation"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "fear",
+        "next_move": "They will accuse you of something or say there is an emergency, with a deadline.",
+        "prediction_hit": false,
+        "why": "The caller has used 1 of the 4 steps of the scam script.",
+        "advice": "Do not share any number or code. Ask for their name and call the official number yourself.",
+        "source": "rules"
+      },
+      null,
+      {
+        "verdict": "danger",
+        "risk": 64,
+        "stage": "extraction",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "extraction"
+        ],
+        "tactics": [
+          "impersonation",
+          "credential_request"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "extraction",
+        "next_move": "They will push harder: a \"verification\" transfer, a fine, or another OTP.",
+        "prediction_hit": false,
+        "why": "The caller has used 2 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      },
+      {
+        "verdict": "danger",
+        "risk": 64,
+        "stage": "extraction",
+        "stages_seen": [
+          "contact",
+          "authority",
+          "extraction"
+        ],
+        "tactics": [
+          "impersonation",
+          "credential_request"
+        ],
+        "scam_type": "bank_kyc",
+        "next_stage": "extraction",
+        "next_move": "They will push harder: a \"verification\" transfer, a fine, or another OTP.",
+        "prediction_hit": false,
+        "why": "The caller has used 2 of the 4 steps of the scam script.",
+        "advice": "Hang up now. Real officials never do this on a call. Call 1930 if you shared anything.",
+        "source": "rules"
+      }
+    ]
+  }
+]

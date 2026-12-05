@@ -1,0 +1,223 @@
+[
+  {
+    "id": "da-cbi-1", "title": "\"CBI officer\" digital arrest", "label": "scam", "type": "digital_arrest", "featured": true,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, am I speaking with Mrs. Lakshmi? This is a call from the Mumbai Cyber Crime Branch." },
+      { "speaker": "user", "text": "Yes, this is Lakshmi. What is this about?" },
+      { "speaker": "caller", "text": "I am Inspector Rajesh Verma. A FedEx parcel booked with your Aadhaar was seized at Mumbai customs. It had 200 grams of drugs and five fake passports." },
+      { "speaker": "user", "text": "What? I never sent any parcel." },
+      { "speaker": "caller", "text": "Your Aadhaar is also linked to a money laundering case. An arrest warrant has been issued in your name. You must cooperate or local police will come to your house within two hours." },
+      { "speaker": "user", "text": "Please, I have done nothing wrong." },
+      { "speaker": "caller", "text": "This is a matter of national security. Do not disconnect this call and do not tell your family, or they will also be arrested. Stay on video and go to a room alone." },
+      { "speaker": "user", "text": "Okay, okay. What should I do?" },
+      { "speaker": "caller", "text": "To prove your innocence, you must transfer your savings to the RBI verification account I give you. It is fully refundable after the investigation." }
+    ]
+  },
+  {
+    "id": "kyc-sbi-1", "title": "Bank KYC \"account blocked\"", "label": "scam", "type": "bank_kyc", "featured": true,
+    "turns": [
+      { "speaker": "caller", "text": "Good morning sir, I am calling from SBI head office, KYC department." },
+      { "speaker": "user", "text": "Yes, tell me." },
+      { "speaker": "caller", "text": "Your KYC is pending, so your account will be blocked today at 6 pm and your debit card will be deactivated." },
+      { "speaker": "user", "text": "But I updated it last year." },
+      { "speaker": "caller", "text": "Sir, the RBI has a new rule. I can update it for you right now on this call, it takes two minutes. Please don't cut the call, the process will reset." },
+      { "speaker": "user", "text": "Okay, what do you need?" },
+      { "speaker": "caller", "text": "You will receive an OTP on your phone now. Please read it out to me so I can verify your account." }
+    ]
+  },
+  {
+    "id": "fam-son-1", "title": "\"Your son is in trouble\" (cloned voice)", "label": "scam", "type": "family_emergency", "featured": true,
+    "turns": [
+      { "speaker": "caller", "text": "Amma, it's me. Please listen, I am in big trouble." },
+      { "speaker": "user", "text": "Arjun? Your voice sounds different. What happened?" },
+      { "speaker": "caller", "text": "I had an accident, a man is badly hurt and the police have caught me. I am at the station now." },
+      { "speaker": "user", "text": "Oh god. Are you hurt?" },
+      { "speaker": "caller", "text": "I'm okay. Please don't tell papa, he will be so angry. Don't call anyone, they took my phone, this is the officer's phone." },
+      { "speaker": "user", "text": "What do I do?" },
+      { "speaker": "caller", "text": "The officer says if you send 80,000 rupees on this UPI number right now, they will settle the case. Please hurry, amma." }
+    ]
+  },
+  {
+    "id": "cour-fedex-1", "title": "Courier parcel \"seized\"", "label": "scam", "type": "courier_parcel", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "This is an automated call from FedEx. Your parcel has been held. Press 1 to speak to an executive." },
+      { "speaker": "caller", "text": "Hello sir, FedEx customer care. Your international parcel to Taiwan was stopped by customs because it contains illegal items." },
+      { "speaker": "user", "text": "I didn't send anything to Taiwan." },
+      { "speaker": "caller", "text": "Then someone misused your identity. A case will be registered against you. I will connect you to the Mumbai police cyber cell right now." },
+      { "speaker": "caller", "text": "This is Sub-Inspector Patil, cyber cell. Keep the camera on. This investigation is confidential, you cannot share it with anyone." },
+      { "speaker": "caller", "text": "Install the Skype app and share your bank account details for verification." }
+    ]
+  },
+  {
+    "id": "da-ed-2", "title": "\"ED officer\" money laundering", "label": "scam", "type": "digital_arrest", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Namaste, this call is from the Enforcement Directorate, Delhi." },
+      { "speaker": "user", "text": "Enforcement Directorate? For what?" },
+      { "speaker": "caller", "text": "A bank account opened with your PAN was used in a 68 crore money laundering case involving Naresh Goyal. You are a suspect." },
+      { "speaker": "caller", "text": "You are now under digital arrest. Keep your video on 24 hours. You cannot speak to anyone, including your children." },
+      { "speaker": "caller", "text": "The Supreme Court requires you to deposit your fixed deposits into a secret supervision account. After verification, it will be returned." }
+    ]
+  },
+  {
+    "id": "trai-1", "title": "TRAI \"SIM will be blocked\"", "label": "scam", "type": "digital_arrest", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "This call is from TRAI, the Telecom Regulatory Authority of India." },
+      { "speaker": "caller", "text": "Your mobile number is being used for illegal advertising and harassment. All your SIM cards will be blocked in two hours." },
+      { "speaker": "user", "text": "I haven't done anything like that." },
+      { "speaker": "caller", "text": "There are 17 complaints. I am transferring you to the police to get a no objection certificate. Do not hang up." },
+      { "speaker": "caller", "text": "This is the police. To close the case, pay a security deposit of 50,000 rupees. Do not discuss this with anyone, it is confidential." }
+    ]
+  },
+  {
+    "id": "elec-1", "title": "Electricity \"disconnection tonight\"", "label": "scam", "type": "other", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, I am calling from BESCOM electricity office." },
+      { "speaker": "caller", "text": "Your last month bill is not updated. Your power will be disconnected tonight at 9.30 pm." },
+      { "speaker": "user", "text": "I paid it online." },
+      { "speaker": "caller", "text": "It is not showing, sir. Download the Quick Support app and I will update it from my side. It is urgent." },
+      { "speaker": "caller", "text": "Now make a payment of 10 rupees on the link I sent. Enter your card number and the OTP." }
+    ]
+  },
+  {
+    "id": "job-1", "title": "Part-time \"YouTube likes\" job", "label": "scam", "type": "job_investment", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hi, I am Priya from an HR consultancy. We have a part-time work from home job for you." },
+      { "speaker": "caller", "text": "You just like YouTube videos and earn 3,000 to 5,000 per day. Guaranteed payment." },
+      { "speaker": "user", "text": "That sounds interesting. How does it work?" },
+      { "speaker": "caller", "text": "Join our Telegram group. You will get small tasks. The offer is only for today, limited seats." },
+      { "speaker": "caller", "text": "For premium tasks, you must first deposit 5,000 rupees. You will get double back within an hour." }
+    ]
+  },
+  {
+    "id": "invest-1", "title": "Stock tips \"guaranteed returns\"", "label": "scam", "type": "job_investment", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello sir, I am from a SEBI registered advisory team." },
+      { "speaker": "caller", "text": "Our members are getting 30 percent returns every week from IPO allocation. Guaranteed returns, no risk." },
+      { "speaker": "user", "text": "How do I join?" },
+      { "speaker": "caller", "text": "Install our trading app from this link, not from Play Store. Our VIP slot closes today." },
+      { "speaker": "caller", "text": "Transfer 1 lakh to the company account to start. Please keep this private, these tips are only for members." }
+    ]
+  },
+  {
+    "id": "credit-1", "title": "Credit card \"reward points expiring\"", "label": "scam", "type": "bank_kyc", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello madam, calling from HDFC credit card department." },
+      { "speaker": "caller", "text": "Your 12,000 reward points are expiring today. If you don't redeem now, they will lapse." },
+      { "speaker": "user", "text": "How do I redeem them?" },
+      { "speaker": "caller", "text": "I will do it for you. Just tell me the card number and the CVV on the back for verification." }
+    ]
+  },
+  {
+    "id": "customs-gift-1", "title": "Customs \"gift from abroad\"", "label": "scam", "type": "courier_parcel", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, this is Delhi airport customs department." },
+      { "speaker": "caller", "text": "A gift parcel from your friend in London is here, with gold jewellery and pounds. You must pay customs duty to release it." },
+      { "speaker": "user", "text": "I don't have friends in London." },
+      { "speaker": "caller", "text": "If not paid today, the parcel will be seized and a case filed for money laundering under your name." },
+      { "speaker": "caller", "text": "Pay 35,000 rupees processing fee to this account now. Don't tell anyone, they may ask for a share." }
+    ]
+  },
+  {
+    "id": "police-nephew-1", "title": "\"Police\": your nephew arrested", "label": "scam", "type": "family_emergency", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, this is Inspector Singh from Whitefield police station." },
+      { "speaker": "caller", "text": "Your nephew Rahul has been arrested in a rape case with his friends. If FIR is filed, his life is finished." },
+      { "speaker": "user", "text": "What? Let me call his father." },
+      { "speaker": "caller", "text": "Don't call anyone, it will become public and media will come. I am helping you as a favour." },
+      { "speaker": "caller", "text": "Send 50,000 on Google Pay to this number and I will release him without FIR." }
+    ]
+  },
+  {
+    "id": "aadhaar-sim-1", "title": "Aadhaar \"misused for SIM cards\"", "label": "scam", "type": "digital_arrest", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, I am calling from the Department of Telecommunications." },
+      { "speaker": "caller", "text": "Fourteen SIM cards were issued on your Aadhaar and used in terror funding. The NIA is investigating." },
+      { "speaker": "caller", "text": "You must stay on this video call until the inquiry finishes. Do not inform your bank or family." },
+      { "speaker": "caller", "text": "Share your bank account details and transfer your balance to the government safe account for checking." }
+    ]
+  },
+  {
+    "id": "refund-1", "title": "\"Refund\" for a cancelled order", "label": "scam", "type": "other", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, calling from Flipkart customer care regarding your cancelled order refund." },
+      { "speaker": "caller", "text": "Your refund of 2,499 failed. If you don't complete it today, it will be cancelled permanently." },
+      { "speaker": "caller", "text": "Install AnyDesk so I can help you process the refund from my side." },
+      { "speaker": "caller", "text": "Now open your UPI app and enter your PIN to receive the refund." }
+    ]
+  },
+  {
+    "id": "legit-bank-1", "title": "Real bank fraud-check call", "label": "legit", "type": "none", "featured": true,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, this is Meera from ICICI Bank. I am calling about a card transaction we flagged." },
+      { "speaker": "user", "text": "Okay, which transaction?" },
+      { "speaker": "caller", "text": "A purchase of 4,200 rupees at a Bengaluru electronics store this afternoon. Did you make it?" },
+      { "speaker": "user", "text": "Yes, that was me, I bought headphones." },
+      { "speaker": "caller", "text": "Thank you for confirming. No action is needed. Please remember, the bank will never ask for your OTP or PIN." },
+      { "speaker": "caller", "text": "If you ever have doubts, call the number on the back of your card. Have a nice day." }
+    ]
+  },
+  {
+    "id": "legit-delivery-1", "title": "Delivery partner at the gate", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello madam, I am the delivery partner with your Amazon order." },
+      { "speaker": "caller", "text": "I am at the main gate, the security is asking for your flat number." },
+      { "speaker": "user", "text": "It's B-304. Please leave it with security." },
+      { "speaker": "caller", "text": "Okay madam, I'll leave it with them. It's a cash on delivery order, so I'll wait for you to come down." },
+      { "speaker": "user", "text": "Oh, coming down in two minutes." }
+    ]
+  },
+  {
+    "id": "legit-doctor-1", "title": "Clinic appointment reminder", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Good morning, this is Sunrise Clinic calling to remind you of your appointment with Dr. Rao tomorrow at 11 am." },
+      { "speaker": "user", "text": "Yes, I remember. Thank you." },
+      { "speaker": "caller", "text": "Please bring your previous reports and come 10 minutes early for registration." },
+      { "speaker": "caller", "text": "If you need to reschedule, just call the clinic number. Thank you." }
+    ]
+  },
+  {
+    "id": "legit-son-1", "title": "Son calling from college", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hi amma, it's me, Karthik. Just calling to say I reached the hostel." },
+      { "speaker": "user", "text": "Good, did you eat?" },
+      { "speaker": "caller", "text": "Yes, we had dinner in the mess. Exams start next week, so I'll be busy." },
+      { "speaker": "caller", "text": "Tell appa I'll call him on Sunday. Okay, bye, take care." }
+    ]
+  },
+  {
+    "id": "legit-insurance-1", "title": "Insurance renewal reminder", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello sir, I'm calling from Star Health Insurance about your policy renewal next month." },
+      { "speaker": "caller", "text": "Your renewal premium will be around 18,000 rupees. You can renew on our official website or app any time before the due date." },
+      { "speaker": "user", "text": "Okay, I'll do it online." },
+      { "speaker": "caller", "text": "Sure sir. You will also get an email with the details. Thank you for your time." }
+    ]
+  },
+  {
+    "id": "legit-police-1", "title": "Real police address verification", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, this is constable Ramesh from Indiranagar police station, regarding your passport verification." },
+      { "speaker": "caller", "text": "I will visit your house on Thursday morning. Please keep your Aadhaar original and two neighbours' details ready." },
+      { "speaker": "user", "text": "Okay, Thursday works." },
+      { "speaker": "caller", "text": "If you are not home, you can also visit the station with your documents. Thank you." }
+    ]
+  },
+  {
+    "id": "legit-bank-2", "title": "Bank loan offer call", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello sir, calling from Axis Bank. You have a pre-approved personal loan offer." },
+      { "speaker": "user", "text": "I'm not interested right now." },
+      { "speaker": "caller", "text": "No problem sir. If you change your mind, you can check the offer in the Axis mobile app." },
+      { "speaker": "caller", "text": "Thank you, have a good day." }
+    ]
+  },
+  {
+    "id": "legit-gas-1", "title": "Gas cylinder delivery", "label": "legit", "type": "none", "featured": false,
+    "turns": [
+      { "speaker": "caller", "text": "Hello, Indane gas delivery. Your cylinder will come today evening." },
+      { "speaker": "user", "text": "What time?" },
+      { "speaker": "caller", "text": "Between 5 and 7 pm. Please keep the empty cylinder ready and the booking receipt." },
+      { "speaker": "caller", "text": "Payment can be done in cash or online when I come. Thank you." }
+    ]
+  }
+]

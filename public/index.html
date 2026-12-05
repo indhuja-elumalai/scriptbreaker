@@ -2,13 +2,143 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScriptBreaker: know the scammer's next line</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ScriptBreaker: know the scammer's next line before they say it</title>
+  <meta name="description" content="Put a suspicious call on speaker. ScriptBreaker tracks the scam script live and warns you what the caller will say next. Free, no sign-up, built for India.">
+  <meta name="theme-color" content="#0f2742">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-  <main>
-    <h1>ScriptBreaker</h1>
-    <p>Know the scammer's next line before they say it. Full app coming in the next deploy.</p>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ScriptBreaker home">
+      <img src="/icon.svg" alt="" width="32" height="32">
+      <span>ScriptBreaker</span>
+    </a>
+    <a class="helpline" href="tel:1930" aria-label="Call the national cybercrime helpline 1930">
+      <span aria-hidden="true">📞</span> Cyber helpline <strong>1930</strong>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- ============ START ============ -->
+    <section id="start" class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Free · No sign-up · Works on your phone</p>
+      <h1 id="hero-title">Is a caller scaring you right now?</h1>
+      <p class="lead">Put the call on <strong>speaker</strong>. ScriptBreaker listens and tells you
+        <strong>what the scammer will say next, before they say it.</strong></p>
+
+      <div class="cta">
+        <button id="btn-listen" class="btn btn-primary btn-xl" type="button">
+          <span aria-hidden="true">🎙️</span> Listen to my call
+        </button>
+        <div class="cta-secondary">
+          <button id="btn-demo" class="btn btn-ghost" type="button"><span aria-hidden="true">▶</span> Watch a demo call</button>
+          <button id="btn-type" class="btn btn-ghost" type="button"><span aria-hidden="true">⌨️</span> Type what they said</button>
+        </div>
+      </div>
+
+      <div id="demo-picker" class="demo-picker" hidden>
+        <p class="demo-title" id="demo-title">Pick a call to watch:</p>
+        <div class="demo-list" role="group" aria-labelledby="demo-title"></div>
+      </div>
+
+      <ul class="trust" aria-label="Why ScriptBreaker">
+        <li><strong>Real police never arrest anyone on a video call.</strong> There is no "digital arrest".</li>
+        <li><strong>Banks never ask for your OTP or PIN.</strong></li>
+        <li><strong>Nobody genuine asks you to keep a call secret</strong> from your family.</li>
+      </ul>
+    </section>
+
+    <!-- ============ LIVE SESSION ============ -->
+    <section id="session" class="session" aria-labelledby="session-title" hidden>
+      <div class="session-bar">
+        <h2 id="session-title" class="session-mode"><span class="pulse" aria-hidden="true"></span><span id="mode-label">Listening</span></h2>
+        <div class="session-controls">
+          <label class="toggle"><input id="tts-toggle" type="checkbox" checked> Read warnings aloud</label>
+          <button id="btn-stop" class="btn btn-small" type="button">Stop</button>
+        </div>
+      </div>
+
+      <div id="verdict" class="verdict verdict-safe" role="status" aria-live="assertive" aria-atomic="true">
+        <p class="verdict-label" id="verdict-label">Listening… no warning signs yet</p>
+        <p class="verdict-why" id="verdict-why">Keep the call on speaker. Never share an OTP or PIN.</p>
+      </div>
+
+      <div id="hit" class="hit" role="alert" hidden>
+        <p class="hit-title">✓ They just said what we predicted.</p>
+        <p>That is because <strong>this is a scam script.</strong> Hang up now.</p>
+      </div>
+
+      <ol class="tracker" id="tracker" aria-label="Scam script progress"></ol>
+
+      <div class="predict" id="predict" aria-live="polite">
+        <p class="predict-label">What they will probably say next</p>
+        <p class="predict-text" id="predict-text">If this is a scam, they will claim to be police, a bank, a courier or a relative.</p>
+      </div>
+
+      <div class="actions" id="actions" hidden>
+        <details class="hangup">
+          <summary class="btn btn-danger">What to say before hanging up</summary>
+          <p>"I will visit the police station or my bank branch in person. Goodbye."<br>
+            Then hang up. Do not call back on the number they gave you.</p>
+        </details>
+        <a class="btn btn-dark" href="tel:1930">📞 Call 1930</a>
+        <a class="btn btn-whatsapp" id="btn-family" href="#" target="_blank" rel="noopener">💬 Tell my family</a>
+        <a class="btn btn-ghost" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report online</a>
+      </div>
+
+      <div class="transcript-wrap">
+        <h3>What was said</h3>
+        <p class="interim" id="interim" aria-hidden="true"></p>
+        <ol class="transcript" id="transcript" aria-live="polite"></ol>
+        <form class="type-box" id="type-form">
+          <label for="type-input" class="visually-hidden">Type what was said</label>
+          <input id="type-input" type="text" maxlength="600" autocomplete="off" placeholder="Type what the caller said…">
+          <select id="type-speaker" aria-label="Who said it">
+            <option value="caller">Caller</option>
+            <option value="user">Me</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <p class="privacy-note">🔒 OTPs, Aadhaar, card and UPI numbers are hidden on your phone before anything is analysed.</p>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">Every scam call follows the same script</h2>
+      <p class="section-lead">Scammers win by rushing you. ScriptBreaker shows you where you are in their script, so you see it coming.</p>
+      <ol class="steps">
+        <li><span class="step-n">1</span><strong>Contact</strong><span>An unexpected call, message or video call.</span></li>
+        <li><span class="step-n">2</span><strong>Authority</strong><span>"I am from CBI / your bank / FedEx / it's me, your son."</span></li>
+        <li><span class="step-n">3</span><strong>Fear</strong><span>Arrest warrant, blocked account, seized parcel, accident.</span></li>
+        <li><span class="step-n">4</span><strong>Secrecy</strong><span>"Stay on video. Don't tell your family."</span></li>
+        <li><span class="step-n">5</span><strong>Payment</strong><span>Transfer money, share an OTP, install an app.</span></li>
+      </ol>
+      <p class="section-lead">When ScriptBreaker's prediction comes true, you know it is a script, not a real officer.</p>
+    </section>
+
+    <!-- ============ PROOF ============ -->
+    <section class="proof" id="proof" aria-labelledby="proof-title" hidden>
+      <h2 id="proof-title">Tested, not just demoed</h2>
+      <p class="section-lead" id="proof-lead"></p>
+      <div class="metrics" id="metrics"></div>
+      <div class="table-wrap">
+        <table class="compare" id="compare">
+          <caption class="visually-hidden">Gemini analyser compared with keyword rules</caption>
+        </table>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <p>ScriptBreaker helps you spot a scam. It is not a police or bank service. If you lost money, call <a href="tel:1930">1930</a> immediately or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+    <p>Powered by Google Gemini · <a href="https://github.com/indhuja-elumalai/scriptbreaker" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
 </body>
 </html>
