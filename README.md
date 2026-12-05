@@ -88,6 +88,8 @@ Browser (public/)                              Vercel function (api/analyze.js)
 - No accounts, no database, no transcripts stored. The family contact is saved only on the user's own phone.
 
 ## Accessibility
+Quick check, read-aloud and voice input work in **English, हिन्दी, ಕನ್ನಡ and தமிழ்** (Gemini understands the input in any of them). An **SOS** button sends the family a WhatsApp alert with what the caller said and the caller's number, a **"Could it be real?"** button calls the relative directly to verify, and **"Clicked a link, shared an OTP or paid?"** opens first-hour recovery steps (1930, block card/UPI, change PIN, report).
+
 Large text (18px base), high-contrast colours, buttons at least 52px tall, ARIA live regions for verdicts, keyboard support (Esc to stop), a skip link, `prefers-reduced-motion` support, verdicts read aloud, and it can be installed to the home screen.
 
 ## Run locally

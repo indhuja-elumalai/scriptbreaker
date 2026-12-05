@@ -96,15 +96,47 @@
       </div>
 
       <div class="quick" id="quick" hidden>
-        <p class="quick-title">Tap everything the caller said</p>
-        <div class="quick-grid">
-          <button type="button" class="quick-btn" data-line="This is the police, CBI, customs or bank calling you."><span aria-hidden="true">👮</span>Police, CBI or bank</button>
-          <button type="button" class="quick-btn" data-line="It's me, your son or daughter. I am in trouble, there was an accident."><span aria-hidden="true">👪</span>"It's me, your child"</button>
-          <button type="button" class="quick-btn" data-line="You are in trouble. There is an arrest warrant, a case is registered, your account will be blocked."><span aria-hidden="true">⚠️</span>Arrest, case or blocked</button>
-          <button type="button" class="quick-btn" data-line="Do not tell your family. Stay on the video call. This is confidential."><span aria-hidden="true">🤫</span>"Don't tell anyone"</button>
-          <button type="button" class="quick-btn" data-line="Transfer money now, pay a fine or send the money to this account."><span aria-hidden="true">💸</span>Send money</button>
-          <button type="button" class="quick-btn" data-line="Share the OTP and your Aadhaar and bank details, and install this app."><span aria-hidden="true">🔢</span>OTP, Aadhaar or an app</button>
+        <div class="quick-head">
+          <p class="quick-title" id="q-title">Tap what the caller said</p>
+          <label class="visually-hidden" for="q-lang">Language</label>
+          <select id="q-lang" class="q-lang">
+            <option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option>
+          </select>
         </div>
+        <div class="quick-grid">
+          <button type="button" class="quick-btn" aria-pressed="false" data-k="b1" data-line="This is the police, CBI, customs or bank calling you."><span aria-hidden="true">👮</span><b>Police, CBI or bank</b></button>
+          <button type="button" class="quick-btn" aria-pressed="false" data-k="b2" data-line="It's me, your son or daughter. I am in trouble, there was an accident."><span aria-hidden="true">👪</span><b>"It's me, your child"</b></button>
+          <button type="button" class="quick-btn" aria-pressed="false" data-k="b3" data-line="You are in trouble. There is an arrest warrant, a case is registered, your account will be blocked."><span aria-hidden="true">⚠️</span><b>Arrest, case or blocked</b></button>
+          <button type="button" class="quick-btn" aria-pressed="false" data-k="b4" data-line="Do not tell your family. Stay on the video call. This is confidential."><span aria-hidden="true">🤫</span><b>"Don't tell anyone"</b></button>
+          <button type="button" class="quick-btn" aria-pressed="false" data-k="b5" data-line="Transfer money now, pay a fine or send the money to this account."><span aria-hidden="true">💸</span><b>Send money</b></button>
+          <button type="button" class="quick-btn" aria-pressed="false" data-k="b6" data-line="Share the OTP and your Aadhaar and bank details, and install this app."><span aria-hidden="true">🔢</span><b>OTP, Aadhaar or an app</b></button>
+        </div>
+        <button type="button" class="lost-link" id="q-lost-btn">🆘 <span id="q-lost">Clicked a link, shared an OTP or paid?</span></button>
+        <div class="lost" id="q-lost-panel" hidden>
+          <p class="lost-title" id="q-lost-title">Act now. The first hour matters most.</p>
+          <ol>
+            <li><a href="tel:1930"><b>Call 1930</b></a> (national cyber-fraud helpline). Banks can freeze the money if you report fast.</li>
+            <li><b>Call your bank</b> on the number printed on your card. Block the card / UPI.</li>
+            <li><b>Change your UPI PIN</b> and passwords. Uninstall any app they asked you to install.</li>
+            <li>Report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Fixed result sheet for Quick check: always visible, no scrolling -->
+      <div class="sheet" id="sheet" hidden role="status" aria-live="assertive">
+        <div class="sheet-top">
+          <span class="sheet-dot" aria-hidden="true"></span>
+          <p class="sheet-verdict" id="s-verdict">No danger signs yet</p>
+        </div>
+        <p class="sheet-next"><span id="s-next-label">Next they will say</span>: <b id="s-next"></b></p>
+        <p class="sheet-hit" id="s-hit" hidden>✓ Predicted. This is a scam script.</p>
+        <div class="sheet-actions">
+          <a class="btn btn-sos" id="s-alert" href="#" target="_blank" rel="noopener">🚨 <span id="s-alert-t">Alert my family</span></a>
+          <a class="btn btn-dark" href="tel:1930">📞 <span id="s-1930">Call 1930</span></a>
+        </div>
+        <input id="s-number" class="sheet-number" type="tel" inputmode="tel" maxlength="16" placeholder="Number that called you (optional)" aria-label="Number that called you (optional)">
+        <a class="sheet-verify" id="s-verify" href="#">Could it be real? Call them yourself on their own number.</a>
       </div>
 
       <div id="verdict" class="verdict verdict-safe" role="status" aria-live="assertive" aria-atomic="true">

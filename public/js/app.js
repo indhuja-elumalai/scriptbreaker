@@ -6,6 +6,7 @@
 import { STAGES } from './stages.js';
 import { maskPII } from './pii.js';
 import { loadGuardian } from './guardian.js';
+import { LANGS, STRINGS, getLang, setLang } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -85,6 +86,7 @@ function renderResult(result) {
   el.family.href = `https://wa.me/${g?.phone ?? ''}?text=${encodeURIComponent(msg)}`;
   el.family.textContent = g?.name ? `Alert ${g.name} now` : 'Tell my family';
 
+  if (state.mode === 'quick') { renderSheet(result, prevVerdict); return; }
   if (result.prediction_hit && result.verdict !== 'safe') {
     el.hit.hidden = false;
     speak('They just said what was predicted. This is a scam script. Hang up now.');
@@ -104,11 +106,11 @@ function addTurnToList(turn) {
   el.transcript.scrollTop = el.transcript.scrollHeight;
 }
 
-function speak(text) {
+function speak(text, lang = 'en') {
   if (!el.tts.checked || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-IN';
+  u.lang = LANGS[lang]?.speech ?? 'en-IN';
   u.rate = 0.95;
   window.speechSynthesis.speak(u);
 }
@@ -156,8 +158,8 @@ function addTurn(speaker, rawText, { analyse = true } = {}) {
 function openSession(mode, label) {
   stopAll();
   document.getElementById('quick').hidden = mode !== 'quick';
-  document.querySelector('.transcript-wrap').hidden = mode === 'quick';
-  document.querySelectorAll('.quick-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  document.body.classList.toggle('quick-mode', mode === 'quick');
+  resetQuick();
   Object.assign(state, { turns: [], result: null, previous: null, mode });
   el.transcript.innerHTML = '';
   el.interim.textContent = '';
@@ -184,6 +186,8 @@ function stopAll() {
 
 function closeSession() {
   stopAll();
+  document.body.classList.remove('quick-mode');
+  resetQuick();
   el.session.hidden = true;
   el.start.hidden = false;
   el.demoPicker.hidden = true;
@@ -202,6 +206,77 @@ function checkMessage(raw) {
   requestAnalysis();
 }
 
+/* ---------------- Quick check (no typing, same phone, any language) ---------------- */
+
+const q = {
+  sheet: $('sheet'), verdict: $('s-verdict'), next: $('s-next'), nextLabel: $('s-next-label'), hit: $('s-hit'),
+  alert: $('s-alert'), alertT: $('s-alert-t'), call: $('s-1930'), number: $('s-number'), verify: $('s-verify'),
+  lang: $('q-lang'), title: $('q-title'), lostBtn: $('q-lost-btn'), lost: $('q-lost'), lostPanel: $('q-lost-panel'), lostTitle: $('q-lost-title'),
+};
+const quickButtons = [...document.querySelectorAll('.quick-btn')];
+const t = () => STRINGS[getLang()] ?? STRINGS.en;
+
+function applyQuickLang() {
+  const s = t();
+  q.lang.value = getLang();
+  q.title.textContent = s.title;
+  quickButtons.forEach((b) => { b.querySelector('b').textContent = s[b.dataset.k]; });
+  q.nextLabel.textContent = s.next;
+  q.alertT.textContent = s.alert;
+  q.call.textContent = s.call1930;
+  q.number.placeholder = s.number;
+  q.verify.textContent = s.verify;
+  q.lost.textContent = s.lost;
+  q.lostTitle.textContent = s.lostTitle;
+  q.hit.textContent = s.hit;
+  if (state.result && state.mode === 'quick') renderSheet(state.result, state.result.verdict);
+}
+
+function familyAlertHref() {
+  const g = loadGuardian();
+  const said = quickButtons.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => STRINGS.en[b.dataset.k]).join('; ');
+  const num = q.number.value.replace(/[^\d+]/g, '').slice(0, 16);
+  const msg = `🚨 ScriptBreaker alert: I'm getting a suspicious call.${said ? ` The caller said: ${said}.` : ''}${num ? ` Caller number: ${num}.` : ''} Please call me now.`;
+  return `https://wa.me/${g?.phone ?? ''}?text=${encodeURIComponent(msg)}`;
+}
+
+function renderSheet(result, prevVerdict) {
+  const s = t();
+  q.sheet.hidden = false;
+  q.sheet.className = `sheet ${result.verdict}`;
+  q.verdict.textContent = s[result.verdict] ?? s.watch;
+  q.next.textContent = getLang() === 'en' ? result.next_move : (s.stage[result.next_stage] ?? result.next_move);
+  if (result.prediction_hit && result.verdict !== 'safe') q.hit.hidden = false;
+  q.alert.href = familyAlertHref();
+  const g = loadGuardian();
+  q.verify.href = g?.phone ? `tel:+${g.phone}` : 'tel:';
+  if (result.verdict !== prevVerdict && result.verdict !== 'safe') speak(`${q.verdict.textContent} ${q.next.textContent}`, getLang());
+}
+
+function resetQuick() {
+  quickButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  q.sheet.hidden = true;
+  q.hit.hidden = true;
+  q.lostPanel.hidden = true;
+  q.number.value = '';
+}
+
+quickButtons.forEach((b) => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', String(on));
+  const lines = quickButtons.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => ({ speaker: 'caller', text: x.dataset.line }));
+  state.turns = lines;
+  if (!lines.length) { q.sheet.hidden = true; q.hit.hidden = true; state.result = null; state.previous = null; return; }
+  requestAnalysis();
+}));
+q.lang.addEventListener('change', () => { setLang(q.lang.value); applyQuickLang(); });
+q.number.addEventListener('input', () => { q.alert.href = familyAlertHref(); });
+q.lostBtn.addEventListener('click', () => {
+  q.lostPanel.hidden = !q.lostPanel.hidden;
+  if (!q.lostPanel.hidden) q.lostPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+applyQuickLang();
+
 /* ---------------- Live listening ---------------- */
 
 function startListening() {
@@ -214,7 +289,7 @@ function startListening() {
   }
   openSession('live', 'Listening to your call');
   const rec = new SR();
-  rec.lang = 'en-IN';
+  rec.lang = LANGS[getLang()]?.speech ?? 'en-IN';
   rec.continuous = true;
   rec.interimResults = true;
   rec.onresult = (e) => {
@@ -284,11 +359,7 @@ $('btn-quick').addEventListener('click', () => {
   el.verdictLabel.textContent = 'Tap what the caller said';
   el.verdictWhy.textContent = 'No typing needed. Keep the call going on speaker if you like.';
 });
-document.querySelectorAll('.quick-btn').forEach((b) => b.addEventListener('click', () => {
-  if (b.getAttribute('aria-pressed') === 'true') return;
-  b.setAttribute('aria-pressed', 'true');
-  addTurn('caller', b.dataset.line);
-}));
+
 $('btn-type').addEventListener('click', () => { openSession('type', 'Type what the caller says'); el.typeInput.focus(); });
 $('btn-demo').addEventListener('click', () => {
   el.demoPicker.hidden = !el.demoPicker.hidden;
