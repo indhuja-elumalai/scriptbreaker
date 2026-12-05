@@ -5,6 +5,7 @@
  */
 import { STAGES } from './stages.js';
 import { maskPII } from './pii.js';
+import { loadGuardian } from './guardian.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -198,26 +199,6 @@ function checkMessage(raw) {
   requestAnalysis();
 }
 
-/* ---------------- Guardian (family contact, stored only on this phone) ---------------- */
-
-function loadGuardian() {
-  try { return JSON.parse(localStorage.getItem('sb-guardian') ?? 'null'); } catch { return null; }
-}
-
-function saveGuardian(name, phone) {
-  const clean = { name: name.trim().slice(0, 40), phone: phone.replace(/\D/g, '').slice(0, 15) };
-  if (clean.phone.length < 10) return 'Please enter the number with country code, e.g. 919876543210.';
-  try { localStorage.setItem('sb-guardian', JSON.stringify(clean)); } catch { return 'Could not save on this browser.'; }
-  return `Saved. Alerts will go to ${clean.name || clean.phone} on WhatsApp.`;
-}
-
-let installPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  installPrompt = e;
-  $('btn-install').hidden = false;
-});
-
 /* ---------------- Live listening ---------------- */
 
 function startListening() {
@@ -292,64 +273,6 @@ function playReplay(replay) {
   step();
 }
 
-/* ---------------- Benchmark ---------------- */
-
-const pct = (x) => `${Math.round(x * 100)}%`;
-
-async function loadMetrics() {
-  try {
-    const res = await fetch('/data/metrics.json');
-    if (!res.ok) return;
-    const m = await res.json();
-    const g = m.gemini ?? m.rules;
-    $('proof-lead').textContent = m.gemini
-      ? `We replayed ${m.total} phone conversations (${m.scam_count} scams, ${m.legit_count} genuine calls) turn by turn through ScriptBreaker.`
-      : `We replayed ${m.total} phone conversations (${m.scam_count} scams, ${m.legit_count} genuine calls) turn by turn through ScriptBreaker's offline engine, the safety net that answers even when the AI is unreachable. Gemini adds understanding on top: it reads context, not just keywords, which is what stops real bank calls being flagged.`;
-    const cards = [
-      [pct(g.detection_rate), 'of scam calls caught'],
-      [`${g.avg_lead_turns.toFixed(1)}`, 'turns of warning before the money or OTP demand'],
-      [pct(g.false_alarm_rate), 'false alarms on genuine calls'],
-      [pct(g.prediction_accuracy), 'of next-move predictions came true'],
-    ];
-    $('metrics').innerHTML = cards.map(([v, l]) => `<div class="metric"><span class="metric-value">${v}</span><span class="metric-label">${l}</span></div>`).join('');
-    const rows = [['Scams caught', 'detection_rate', pct], ['Warning lead (turns)', 'avg_lead_turns', (x) => x.toFixed(1)], ['False alarms', 'false_alarm_rate', pct], ['Predictions correct', 'prediction_accuracy', pct]];
-    const cols = [['Gemini (ScriptBreaker)', m.gemini], ['Keyword rules (baseline)', m.rules]].filter(([, v]) => v);
-    $('compare').insertAdjacentHTML('beforeend',
-      `<thead><tr><th scope="col">Measure</th>${cols.map(([n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead>
-       <tbody>${rows.map(([label, key, fmt]) => `<tr><th scope="row">${label}</th>${cols.map(([, v]) => `<td>${fmt(v[key])}</td>`).join('')}</tr>`).join('')}</tbody>`);
-    $('proof').hidden = false;
-  } catch { /* benchmark not generated yet */ }
-}
-
-async function loadRealMetrics() {
-  try {
-    const res = await fetch('/data/real-metrics.json');
-    if (!res.ok) return;
-    const r = await res.json();
-    const o = r.offline_engine;
-    $('real-lead').textContent = `On a public dataset, ${r.dataset}: ${o.n.toLocaleString('en-IN')} labelled phone conversations replayed turn by turn.`;
-    const cards = [
-      [pct(o.accuracy), 'accuracy'],
-      [pct(o.recall), 'of scams caught'],
-      [pct(o.precision), 'of warnings were real scams'],
-      [pct(o.false_alarm_rate), 'false alarms on genuine calls'],
-    ];
-    if (r.gemini_sample) cards.push([pct(r.gemini_sample.accuracy), `Gemini accuracy on a ${r.gemini_sample.n}-call sample`]);
-    $('real-metrics').innerHTML = cards.map(([v, l]) => `<div class="metric"><span class="metric-value">${v}</span><span class="metric-label">${l}</span></div>`).join('');
-    $('real-proof').hidden = false;
-    $('proof').hidden = false;
-  } catch { /* not generated */ }
-}
-
-/* ---------------- Motion helpers ---------------- */
-
-const nav = document.querySelector('.nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
-const io = 'IntersectionObserver' in window
-  ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 })
-  : null;
-document.querySelectorAll('.reveal').forEach((n) => (io ? io.observe(n) : n.classList.add('in')));
-
 /* ---------------- Wire up ---------------- */
 
 $('btn-listen').addEventListener('click', startListening);
@@ -368,23 +291,6 @@ $('message-form').addEventListener('submit', (e) => {
   e.preventDefault();
   checkMessage($('message-input').value);
 });
-$('guardian-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  $('guardian-status').textContent = saveGuardian($('g-name').value, $('g-phone').value);
-});
-$('btn-install').addEventListener('click', async () => {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt = null;
-  $('btn-install').hidden = true;
-});
-const savedGuardian = loadGuardian();
-if (savedGuardian) {
-  $('g-name').value = savedGuardian.name ?? '';
-  $('g-phone').value = savedGuardian.phone ?? '';
-  $('guardian-status').textContent = `Alerts go to ${savedGuardian.name || savedGuardian.phone}.`;
-}
 el.typeForm.addEventListener('submit', (e) => {
   e.preventDefault();
   addTurn(el.typeSpeaker.value, el.typeInput.value);
@@ -395,8 +301,6 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el.sess
 
 renderTracker(null);
 loadReplays();
-loadMetrics();
-loadRealMetrics();
 
 // Entry points: home-screen icon (?mode=listen), shortcut (?mode=message), or Android share sheet (?text=…).
 const params = new URLSearchParams(window.location.search);
@@ -408,8 +312,10 @@ if (shared) {
   $('message-input').focus();
 } else if (params.get('mode') === 'listen') {
   startListening();
+} else if (params.get('demo')) {
+  el.demoPicker.hidden = false;
+  el.demoPicker.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 if (window.location.search) window.history.replaceState(null, '', '/');
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 

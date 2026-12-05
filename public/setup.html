@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Set up ScriptBreaker in one minute</title>
+  <meta name="description" content="Set up ScriptBreaker on a parent's phone: add it to the home screen, save a family contact, practise once.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="Set up ScriptBreaker in one minute">
+  <meta property="og:description" content="Set up ScriptBreaker on a parent's phone: add it to the home screen, save a family contact, practise once.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="nav">
+    <a class="brand" href="/" aria-label="ScriptBreaker home"><img src="/icon.svg" alt="" width="28" height="28"><span>ScriptBreaker</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/how">How it works</a>
+      <a href="/setup">Set up</a>
+      <a href="/proof">Evidence</a>
+    </nav>
+    <a class="pill pill-help" href="tel:1930" aria-label="Call the national cybercrime helpline 1930"><span class="dot-live" aria-hidden="true"></span> <span class="help-word">Helpline</span> <strong>1930</strong></a>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="kicker fade" style="--d:0">Set up</p>
+      <h1 class="fade" style="--d:1">Ready in <em>one minute.</em></h1>
+      <p class="lead fade" style="--d:2">Do this once, on the phone of the person you want to protect.</p>
+    </section>
+
+    <section class="setup reveal" data-tabs>
+      <div class="segmented" role="tablist" aria-label="Choose the phone">
+        <button role="tab" id="t-android" aria-controls="p-android" data-platform="android" type="button">Android</button>
+        <button role="tab" id="t-ios" aria-controls="p-ios" data-platform="ios" type="button">iPhone</button>
+        <button role="tab" id="t-desktop" aria-controls="p-desktop" data-platform="desktop" type="button">Computer</button>
+      </div>
+
+      <ol class="timeline" id="p-android" role="tabpanel" aria-labelledby="t-android">
+        <li class="card spot"><span class="tl-n">1</span><div><h3>Open in Chrome</h3><p>Go to <strong>scriptbreaker-gilt.vercel.app</strong>.</p></div></li>
+        <li class="card spot"><span class="tl-n">2</span><div><h3>Add to home screen</h3><p>Tap <strong>⋮</strong> → <strong>Add to Home screen</strong> → <strong>Install</strong>.</p><button class="btn btn-soft btn-sm btn-install" type="button" hidden>Install now</button></div></li>
+        <li class="card spot"><span class="tl-n">3</span><div><h3>Allow the microphone</h3><p>Open the icon, tap <strong>Listen</strong>, choose <strong>Allow</strong>.</p></div></li>
+        <li class="card spot"><span class="tl-n">4</span><div><h3>Messages, one share away</h3><p>Long-press any SMS or WhatsApp → <strong>Share</strong> → <strong>ScriptBreaker</strong>.</p></div></li>
+      </ol>
+
+      <ol class="timeline" id="p-ios" role="tabpanel" aria-labelledby="t-ios" hidden>
+        <li class="card spot"><span class="tl-n">1</span><div><h3>Open in Safari</h3><p>Go to <strong>scriptbreaker-gilt.vercel.app</strong>.</p></div></li>
+        <li class="card spot"><span class="tl-n">2</span><div><h3>Add to Home Screen</h3><p>Tap <strong>Share ⬆︎</strong> → <strong>Add to Home Screen</strong>.</p></div></li>
+        <li class="card spot"><span class="tl-n">3</span><div><h3>Messages</h3><p>Copy the message → open ScriptBreaker → <strong>Check a message</strong> → paste.</p></div></li>
+        <li class="card spot"><span class="tl-n">4</span><div><h3>Calls</h3><p>Live listening needs Chrome. On iPhone, use <strong>Type instead</strong> for calls.</p></div></li>
+      </ol>
+
+      <ol class="timeline" id="p-desktop" role="tabpanel" aria-labelledby="t-desktop" hidden>
+        <li class="card spot"><span class="tl-n">1</span><div><h3>Open in Chrome</h3><p>Video-call scams often run on a laptop. Keep ScriptBreaker in a second tab.</p></div></li>
+        <li class="card spot"><span class="tl-n">2</span><div><h3>Install</h3><p>Click the <strong>install icon</strong> in the address bar.</p><button class="btn btn-soft btn-sm btn-install" type="button" hidden>Install now</button></div></li>
+        <li class="card spot"><span class="tl-n">3</span><div><h3>Listen</h3><p>Tap <strong>Listen</strong> and allow the microphone. Your speakers carry the caller's voice.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="setup-grid reveal">
+      <div class="card guardian-card">
+        <p class="kicker">Family alert</p>
+        <h2>Who should we alert?</h2>
+        <form id="guardian-form" class="guardian-form">
+          <label for="g-name">Your name</label>
+          <input id="g-name" type="text" maxlength="40" autocomplete="name" placeholder="Priya">
+          <label for="g-phone">Your WhatsApp number, with country code</label>
+          <input id="g-phone" type="tel" maxlength="16" inputmode="tel" placeholder="919876543210">
+          <button class="btn btn-primary" type="submit">Save on this phone</button>
+          <p class="hint status" id="guardian-status" role="status"></p>
+        </form>
+        <p class="hint">Saved only on this phone. Never sent anywhere.</p>
+      </div>
+      <div class="card b-dark practice-card">
+        <p class="kicker kicker-light">Last step</p>
+        <h2>Practise once, together.</h2>
+        <p>Watch a demo call so they know what the red screen means.</p>
+        <a class="btn btn-light" href="/?demo=1">Start practice <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="tell">Tell them: <strong>"If a caller scares you, tap the shield."</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="22" height="22"><span>ScriptBreaker</span></a>
+      <nav aria-label="Footer"><a href="/how">How it works</a><a href="/setup">Set up</a><a href="/proof">Evidence</a><a href="https://github.com/indhuja-elumalai/scriptbreaker" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+    <p>Helps you spot a scam. Not a police or bank service. Lost money? Call <a href="tel:1930">1930</a> or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Powered by Google Gemini.</p>
+  </footer>
+</body>
+</html>

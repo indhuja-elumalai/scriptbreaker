@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ScriptBreaker evidence</title>
+  <meta name="description" content="Measured on 1,000 public phone conversations and an India-specific test set.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="ScriptBreaker evidence">
+  <meta property="og:description" content="Measured on 1,000 public phone conversations and an India-specific test set.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="nav">
+    <a class="brand" href="/" aria-label="ScriptBreaker home"><img src="/icon.svg" alt="" width="28" height="28"><span>ScriptBreaker</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/how">How it works</a>
+      <a href="/setup">Set up</a>
+      <a href="/proof">Evidence</a>
+    </nav>
+    <a class="pill pill-help" href="tel:1930" aria-label="Call the national cybercrime helpline 1930"><span class="dot-live" aria-hidden="true"></span> <span class="help-word">Helpline</span> <strong>1930</strong></a>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <p class="kicker fade" style="--d:0">Evidence</p>
+      <h1 class="fade" style="--d:1">Tested, not just <em>demoed.</em></h1>
+      <p class="lead fade" style="--d:2">Every conversation is replayed line by line, exactly like a live call.</p>
+    </section>
+
+    <section class="proof-hero card reveal">
+      <div class="ph-main">
+        <span class="ph-n" data-stat="accuracy" data-count="95.1" data-suffix="%">0%</span>
+        <p>accuracy on <strong><span data-stat="n" data-count="1000">0</span> labelled phone conversations</strong><br><a href="https://huggingface.co/datasets/BothBosu/Scammer-Conversation" target="_blank" rel="noopener">BothBosu/Scammer-Conversation ↗</a></p>
+      </div>
+      <div class="ph-grid">
+        <div><span class="ph-s" data-stat="recall" data-count="90.6" data-suffix="%">0%</span><span>scams caught</span></div>
+        <div><span class="ph-s" data-stat="precision" data-count="100" data-suffix="%">0%</span><span>warnings correct</span></div>
+        <div><span class="ph-s" data-stat="false_alarms" data-count="0" data-suffix="%">0%</span><span>false alarms</span></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <p class="kicker">India test set</p>
+      <h2 class="h2-sm">22 hand-written Indian calls, including harder genuine ones.</h2>
+      <div class="metric-row">
+        <div class="card spot"><span class="ph-s" data-stat="india_detect" data-count="78.6" data-suffix="%">0%</span><span>scams flagged red</span></div>
+        <div class="card spot"><span class="ph-s" data-stat="india_lead" data-count="2.0">0</span><span>lines of warning before the money ask</span></div>
+        <div class="card spot"><span class="ph-s" data-stat="india_pred" data-count="73.3" data-suffix="%">0%</span><span>next-move predictions came true</span></div>
+        <div class="card spot"><span class="ph-s" data-stat="india_fa" data-count="12.5" data-suffix="%">0%</span><span>false alarms (a real bank call)</span></div>
+      </div>
+    </section>
+
+    <section class="method reveal">
+      <div class="card"><h3>Line by line</h3><p>Each conversation is fed one caller line at a time, the way a real call unfolds.</p></div>
+      <div class="card"><h3>Genuine calls included</h3><p>Real bank checks, deliveries, clinics and police verification measure false alarms.</p></div>
+      <div class="card"><h3>Reproducible</h3><p><code>npm run eval:real</code> and <code>npm run eval</code> regenerate every number on this page.</p></div>
+    </section>
+
+    <p class="hint honest reveal">Numbers shown are from the offline engine that screens every line. Gemini adds context on top in the live app; a full Gemini run exceeds the free API quota.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="22" height="22"><span>ScriptBreaker</span></a>
+      <nav aria-label="Footer"><a href="/how">How it works</a><a href="/setup">Set up</a><a href="/proof">Evidence</a><a href="https://github.com/indhuja-elumalai/scriptbreaker" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+    <p>Helps you spot a scam. Not a police or bank service. Lost money? Call <a href="tel:1930">1930</a> or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Powered by Google Gemini.</p>
+  </footer>
+</body>
+</html>

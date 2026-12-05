@@ -40,7 +40,9 @@ createServer(async (req, res) => {
     const { default: handler } = await import(file);
     return handler(req, vercelRes(res));
   }
-  const path = normalize(join(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname));
+  let rel = url.pathname === '/' ? 'index.html' : url.pathname;
+  if (!extname(rel)) rel += '.html'; // clean URLs, like Vercel's cleanUrls
+  const path = normalize(join(PUBLIC, rel));
   if (!path.startsWith(PUBLIC)) { res.statusCode = 403; return res.end(); }
   try {
     const data = await readFile(path);
