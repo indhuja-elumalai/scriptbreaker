@@ -28,7 +28,11 @@ async function geminiWithRetry(turns, previous) {
     try {
       return await analyzeWithGemini(turns, previous);
     } catch (err) {
-      if (err.status === 429 || err.name === 'AbortError') { await sleep(15000 * (attempt + 1)); continue; }
+      if (err.status === 429 || err.status >= 500 || err.name === 'AbortError') {
+        console.log(`  (Gemini ${err.status ?? 'timeout'}, retrying…)`);
+        await sleep(10000 * (attempt + 1));
+        continue;
+      }
       throw err;
     }
   }
