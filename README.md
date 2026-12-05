@@ -19,9 +19,43 @@ Built for **PromptWars × Quad Bengaluru: Fraud Shield: Fighting AI-Powered Scam
 | **Idea** | Scams follow a fixed script, so ScriptBreaker **predicts the scammer's next line**. When it comes true, the victim sees the script and hangs up. |
 | **For** | Elderly people and first-time smartphone users, set up once by family. Big tap buttons, no typing, in English, हिन्दी, ಕನ್ನಡ and தமிழ். |
 | **AI** | Google Gemini with strict structured output (`responseSchema`), automatic model failover, and a hybrid offline engine so it never goes silent. |
-| **Evidence** | 95.1% accuracy on 1,000 public labelled conversations; India test set with genuine calls; 12 automated tests in CI. |
+| **Evidence** | 95.1% accuracy on 1,000 public labelled conversations; India test set with genuine calls; 17 automated tests in CI. |
 | **Privacy** | OTP, Aadhaar, card, UPI and PAN numbers are masked on the phone before anything is sent. No accounts, no database. |
 | **Try it** | https://scriptbreaker-gilt.vercel.app → **Someone is calling me**, or **Watch a 20-second demo**. |
+
+
+## Chosen vertical
+**Fraud Shield: Fighting AI-Powered Scams, stage: The hook.** Persona: an elderly parent or first-time smartphone user being pressured on a call by a fake officer, bank or "relative", with an adult child who sets the app up for them.
+
+## Decision logic (how the assistant adapts to context)
+| Context | What ScriptBreaker decides |
+|---|---|
+| Which script stages the caller has reached | Verdict (safe / careful / scam), risk score and the **predicted next stage** (Contact → Authority → Fear → Secrecy → Payment) |
+| Previous prediction vs. latest line | Fires **"✓ Predicted"** when the caller does what was forecast |
+| Offline engine finds nothing suspicious | Answers instantly **without calling the AI** (saves quota); Gemini is consulted on warning signs or every third line |
+| Gemini slow, out of quota, retired model | Switches model, enforces a 4.5 s deadline, then falls back to the offline engine; never leaves the user waiting |
+| Family contact saved on this phone | On a confirmed scam, **auto-starts a 5 s countdown** to a WhatsApp alert (cancellable); otherwise shows a manual SOS button |
+| Selected language (EN / HI / KN / TA) | Buttons, verdicts, predictions, read-aloud and voice input switch language |
+| "Could it be real?" (e.g. "your son had an accident") | Offers a direct call to the relative's own number to verify |
+| User already clicked a link, shared an OTP or paid | Shows first-hour recovery steps: 1930, block card/UPI, change PIN, report |
+| Input mode (tap, voice, typed, shared message) | Same engine; message mode uses message-specific wording ("do not reply or click") |
+
+## Assumptions
+- The scammer follows the common impersonation script; scams that skip steps are still flagged by tactics (urgency, secrecy, payment requests).
+- A family member can do a one-minute set-up; the parent can tap large buttons even if they can't type.
+- Phones don't allow a website to hear an ongoing phone call, so Quick check (tapping what was said) is the primary in-call input; the microphone is for laptops, second phones or after the call.
+- The user has a data connection for Gemini; without it, the offline engine still works.
+- Test conversations are text transcripts; real calls are noisier.
+
+## How we address the evaluation areas
+| Area | What we did |
+|---|---|
+| **Problem alignment** | Built around the brief's hook (authority, fear, secrecy, AI voices) and its persona (not tech-savvy, scared, rushed). Catches scripts, not voices, so cloned voices don't beat it. |
+| **Code quality** | Small single-purpose modules (`lib/analyze`, `lib/gemini`, `lib/rules`, `public/js/*`), JSDoc on every module, one shared source of truth for stages and PII masking (used by browser and server), zero runtime dependencies. |
+| **Security** | API key server-side only; PII masked in the browser **and** on the server; input validation and size caps; per-IP rate limit; `no-store` caching; security headers (CSP, nosniff, frame-deny, referrer and permissions policy); no accounts, no database, family contact kept on-device. |
+| **Efficiency** | Hybrid offline-first screening cuts AI calls by more than half; response cache; 4.5 s AI deadline and quota cooldown; no build step, no framework, about 60 KB of front-end code; demo replays precomputed. |
+| **Testing** | `npm test`: tests for rules, PII masking, validation, AI fallback, dataset parsing, translations and the API handler, run on every push by GitHub Actions; plus two reproducible benchmarks (`npm run eval`, `npm run eval:real`). |
+| **Accessibility** | Large tap targets, high contrast, semantic HTML, ARIA live regions, keyboard support, skip link, reduced-motion support, read-aloud, four Indian languages, no typing required. |
 
 ---
 
