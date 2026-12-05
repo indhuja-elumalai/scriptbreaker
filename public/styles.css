@@ -454,3 +454,4 @@ main:has(.hero-split) .session { margin: 0 auto; }
 .quick-btn span { font-size: 1.6rem; line-height: 1; }
 .quick-btn:hover { transform: translateY(-2px); border-color: #d6d4cc; }
 .quick-btn[aria-pressed="true"] { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-deep); }
+.cta-rule { font-size: .9rem; color: var(--ink-3); margin: .2rem 0 0 .3rem; }

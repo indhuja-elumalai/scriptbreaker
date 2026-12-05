@@ -35,6 +35,8 @@ Steps 2 to 5 are exactly the brief's **hook**: official-sounding names, threats,
 4. **Live listening** (optional): for video-call scams on a laptop or a second phone, **Listen with microphone** transcribes the caller automatically.
 5. The screen shows a **verdict** (green / amber / red), the **5-step tracker** and the **predicted next move**, read aloud as well. Then one tap: **Call 1930**, **Alert my family on WhatsApp** or **Report**.
 
+**When does it get opened?** Answering a call doesn't lose anything; money is lost at the payment step, minutes or even days later (digital arrests run for hours, with repeated calls and "stay on the line" holds). The trigger isn't suspicion, it's **fear**: families teach one rule, *"if a caller scares you or asks for money or secrecy, tap the shield before you pay"*. First-contact SMS and WhatsApp messages can be shared before replying or calling back.
+
 Why Quick check: phones don't let a website hear an ongoing phone call, and many elderly users can't type quickly under pressure. Tapping what they heard works on any phone, mid-call.
 
 Judges: tap **Watch a demo call** on the home page to see the full flow in about 20 seconds, no microphone needed.
