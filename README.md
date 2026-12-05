@@ -1,5 +1,7 @@
 # ScriptBreaker
 
+![tests](https://github.com/indhuja-elumalai/scriptbreaker/actions/workflows/test.yml/badge.svg)
+
 **Know the scammer's next line before they say it.**
 
 ScriptBreaker listens to a suspicious call (or reads a suspicious SMS/WhatsApp message), tracks where the caller is in the scam script, and **predicts what they will say next**. When the prediction comes true, the person sees it for what it is: a script, not a real police officer or bank. They hang up before any money or data is lost.
@@ -7,6 +9,19 @@ ScriptBreaker listens to a suspicious call (or reads a suspicious SMS/WhatsApp m
 Built for **PromptWars × Quad Bengaluru: Fraud Shield: Fighting AI-Powered Scams**. Stage: **The hook**. We break the trust-and-panic phase (official names, AI-cloned voices, threats, deadlines, "stay on the line and keep it secret") while it is happening, and the message check also catches the first contact.
 
 🔗 **Live:** https://scriptbreaker-gilt.vercel.app · Free · No sign-up · Works on any phone browser
+
+
+## At a glance
+| | |
+|---|---|
+| **Problem** | Digital-arrest and impersonation scams hook victims with authority, fear and secrecy (₹1,918 crore lost in 2024). |
+| **Stage** | The hook: we break the trust-and-panic phase while it happens. |
+| **Idea** | Scams follow a fixed script, so ScriptBreaker **predicts the scammer's next line**. When it comes true, the victim sees the script and hangs up. |
+| **For** | Elderly people and first-time smartphone users, set up once by family. Big tap buttons, no typing, in English, हिन्दी, ಕನ್ನಡ and தமிழ். |
+| **AI** | Google Gemini with strict structured output (`responseSchema`), automatic model failover, and a hybrid offline engine so it never goes silent. |
+| **Evidence** | 95.1% accuracy on 1,000 public labelled conversations; India test set with genuine calls; 12 automated tests in CI. |
+| **Privacy** | OTP, Aadhaar, card, UPI and PAN numbers are masked on the phone before anything is sent. No accounts, no database. |
+| **Try it** | https://scriptbreaker-gilt.vercel.app → **Someone is calling me**, or **Watch a 20-second demo**. |
 
 ---
 
