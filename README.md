@@ -2,30 +2,89 @@
 
 **Know the scammer's next line before they say it.**
 
-Built for PromptWars × Quad Bengaluru, *Fraud Shield: Fighting AI-Powered Scams*.
+ScriptBreaker listens to a suspicious call (or reads a suspicious SMS/WhatsApp message), tracks where the caller is in the scam script, and **predicts what they will say next**. When the prediction comes true, the person sees it for what it is: a script, not a real police officer or bank. They hang up before any money or data is lost.
 
-> Work in progress. Sections below get filled in as we build.
+Built for **PromptWars × Quad Bengaluru: Fraud Shield: Fighting AI-Powered Scams**. Stage: **The approach**. We catch the scam on first contact and predict the hook before it lands.
+
+🔗 **Live:** _add your Vercel URL here_ · Free · No sign-up · Works on any phone browser
+
+---
+
+## The problem
+Scam calls in India no longer look like scams. Reported "digital arrest" cases rose to **1,23,672 in 2024, with ₹1,918 crore lost** ([ThePrint, MHA/I4C data](https://theprint.in/india/governance/after-465-spike-in-2024-mha-data-shows-digital-arrest-scams-are-on-a-decline-in-india/2857002)). Bengaluru alone saw **over 1,000 digital arrest cases and ₹572.68 crore lost** between early 2024 and mid-2025 ([NewsBytes](https://www.newsbytesapp.com/news/india/digital-arrest-scams-how-conmen-are-duping-people-in-crores/tldr)).
 
 ## The insight
-<!-- Victims mid-hook don't think it's a scam, so checkers don't get used. Scams run a fixed script; predicting the next line breaks the spell. -->
+Scam-checker apps fail at the worst moment: **a person under pressure doesn't think it's a scam**, so they never stop to check. What breaks the spell is realising **"this is a script"**. Every impersonation scam follows the same five steps:
 
-## How it works
-<!-- 5-stage script tracker, next-move prediction, Gemini structured output -->
+| # | Stage | What the caller does |
+|---|---|---|
+| 1 | Contact | Unexpected call, SMS, WhatsApp or video call |
+| 2 | Authority | "I am from CBI / your bank / FedEx / it's me, your son" |
+| 3 | Fear | Arrest warrant, blocked account, seized parcel, accident, deadline |
+| 4 | Secrecy | "Stay on video. Don't tell your family." |
+| 5 | Payment | Transfer money, read out an OTP, share Aadhaar, install AnyDesk |
 
-## Results (measured)
-<!-- metrics.json: detection, false positives on legit calls, lead time in turns -->
+Because the order is fixed, the next step is predictable. ScriptBreaker tells the person what's coming, and when it happens, shows **"✓ They just said what we predicted."**
+
+## How people use it
+1. **Family sets it up once (1 minute):** on a parent's phone, save your WhatsApp number and add ScriptBreaker to the home screen.
+2. **During a call:** tap the icon. It opens straight into listening. Put the call on speaker.
+3. **For a message:** long-press it → **Share → ScriptBreaker** (Android), or paste it.
+4. The screen shows a **verdict** (green / amber / red), the **5-step tracker**, and the **predicted next move**, read aloud as well.
+5. One tap: **Call 1930**, **Alert my family on WhatsApp**, or **Report at cybercrime.gov.in**.
+
+Judges: tap **Watch a demo call** on the home page to see the full flow in about 20 seconds, no microphone needed.
+
+## Results (measured, not just demoed)
+We replay each conversation **turn by turn, exactly like a live call**, and score every turn. The test set is in `data/conversations.json`: 22 hand-written Indian calls covering digital arrest, KYC, courier, fake relative, job/investment, TRAI, electricity and refund scams, plus **8 genuine calls** (a real bank fraud check, delivery, clinic, real police verification) to measure false alarms.
+
+| Measure | Gemini (ScriptBreaker) | Keyword rules (baseline) |
+|---|---|---|
+| Scam calls caught | _see metrics.json_ | 79% |
+| Warning lead before the money/OTP demand | _see metrics.json_ | 2.0 turns |
+| False alarms on genuine calls | _see metrics.json_ | 13% |
+| Next-move predictions that came true | _see metrics.json_ | 73% |
+
+Reproduce: `npm run eval` writes `public/data/metrics.json`, which the live site displays.
+
+## Architecture
+```
+Browser (public/)                              Vercel function (api/analyze.js)
+ ├─ Web Speech API → caller sentences            ├─ validate + cap input (lib/analyze.js)
+ ├─ maskPII(): OTP/Aadhaar/card/UPI/PAN hidden    ├─ maskPII() again (defence in depth)
+ ├─ POST /api/analyze {turns, previous_prediction} ├─ Gemini, structured JSON output (lib/gemini.js)
+ └─ verdict · tracker · next move · actions       └─ on any failure → offline rule engine (lib/rules.js)
+```
+- **Google Gemini** (`gemini-2.5-flash` / `gemini-flash-latest`) with a system prompt and a strict **responseSchema**, so the UI never parses free text. Returns `{stage, stages_seen, tactics, scam_type, verdict, risk, next_stage, next_move, prediction_hit, why, advice}`.
+- **Zero runtime dependencies.** Plain HTML/CSS/JS, Node's built-in `fetch`, the built-in test runner, no build step.
+- **Never silent:** if Gemini is slow, rate-limited or down, the rule engine answers in under a millisecond.
+- Demo replays use precomputed Gemini results, so they're instant and use no API quota.
+
+## Security and privacy
+- API key stays on the server (Vercel environment variable). The browser never sees it.
+- OTPs, Aadhaar, card numbers, UPI IDs and PAN are **masked on the phone before sending**, and again on the server.
+- Input is validated (max 40 turns, 600 characters each); there's a per-IP rate limit and `Cache-Control: no-store`.
+- No accounts, no database, no transcripts stored. The family contact is saved only on the user's own phone.
+
+## Accessibility
+Large text (18px base), high-contrast colours, buttons at least 52px tall, ARIA live regions for verdicts, keyboard support (Esc to stop), a skip link, `prefers-reduced-motion` support, verdicts read aloud, and it can be installed to the home screen.
 
 ## Run locally
 ```bash
-pip install -r requirements.txt
-cp .env.example .env   # add GEMINI_API_KEY
-uvicorn app.main:app --reload
+cp .env.example .env      # add GEMINI_API_KEY from aistudio.google.com
+npm run dev               # http://localhost:3000 (no npm install needed)
+npm test                  # unit tests
+npm run eval              # benchmark → public/data/metrics.json
 ```
 
-## Deploy (Cloud Run)
-```bash
-gcloud run deploy scriptbreaker --source . --region asia-south1 --allow-unauthenticated
-```
+## Deploy
+Import the repo on Vercel → Framework "Other" → Output directory `public` → add `GEMINI_API_KEY` → Deploy.
 
-## Limitations
-<!-- datasets mostly synthetic + English; not a replacement for 1930 -->
+## Limitations (honest)
+- The test conversations are hand-written from public scam reports, not real call recordings; real calls are noisier.
+- Live listening needs Chrome's speech recognition and works best with the call on speaker; typing and message sharing work everywhere.
+- English only for this hackathon (Hindi and other Indian languages are the obvious next step).
+- ScriptBreaker helps you spot a scam. It isn't a police or bank service. If money was lost, call **1930** immediately.
+
+## License
+MIT

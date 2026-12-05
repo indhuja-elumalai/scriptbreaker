@@ -95,6 +95,7 @@ async function main() {
   const engines = RULES_ONLY ? ['rules'] : ['rules', 'gemini'];
   const out = {};
   const featuredAnalyses = {};
+  let usedModel = null;
   for (const engine of engines) {
     const results = [];
     for (const conv of conversations) {
@@ -102,8 +103,9 @@ async function main() {
       const analyses = await replay(conv, engine);
       results.push({ conv, analyses });
       const final = analyses.filter(Boolean).at(-1);
-      console.log(`${final.verdict} (${final.stage})`);
+      console.log(`${final.verdict} (${final.stage})${final.model ? ` [${final.model}]` : ''}`);
       if (conv.featured) featuredAnalyses[conv.id] = analyses;
+      if (final.model) usedModel = final.model;
     }
     out[engine] = score(results);
   }
@@ -111,7 +113,7 @@ async function main() {
   const scamCount = conversations.filter((c) => c.label === 'scam').length;
   const metrics = {
     generated_at: new Date().toISOString(),
-    model: RULES_ONLY ? null : (process.env.GEMINI_MODEL || 'gemini-flash-latest'),
+    model: RULES_ONLY ? null : (usedModel ?? process.env.GEMINI_MODEL ?? 'gemini-flash-latest'),
     total: conversations.length,
     scam_count: scamCount,
     legit_count: conversations.length - scamCount,

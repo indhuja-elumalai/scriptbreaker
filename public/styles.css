@@ -65,6 +65,8 @@ main { max-width: 860px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 1.5rem); }
 .btn-primary { background: var(--brand); color: var(--brand-ink); }
 .btn-primary:hover { background: #0f3bb8; }
 .btn-xl { width: 100%; min-height: 76px; font-size: 1.35rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(23, 71, 214, .3); }
+.btn-secondary { background: var(--navy); color: #fff; }
+.btn-lg { width: 100%; min-height: 62px; font-size: 1.1rem; border-radius: 18px; }
 .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--ink-soft); }
 .btn-small { min-height: 44px; padding: .4rem 1rem; background: var(--card); border-color: var(--line); color: var(--ink); }
@@ -88,6 +90,15 @@ main { max-width: 860px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 1.5rem); }
 .demo-tag { margin-left: auto; font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; background: var(--danger-bg); color: var(--danger); }
 .demo-tag.legit { background: var(--safe-bg); color: var(--safe); }
 
+.message-form, .guardian { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; max-width: 520px; box-shadow: var(--shadow); margin-top: 1rem; }
+.message-form { display: grid; gap: .6rem; }
+.message-label { font-weight: 700; }
+.message-form textarea, .guardian-form input { font: inherit; width: 100%; padding: .7rem .8rem; border: 2px solid var(--line); border-radius: 12px; color: var(--ink); background: #fff; }
+.hint { font-size: .85rem; color: var(--ink-soft); margin: 0; }
+.guardian summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.guardian-time { margin-left: auto; font-size: .75rem; font-weight: 600; background: var(--safe-bg); color: var(--safe); padding: .1rem .5rem; border-radius: 999px; }
+.guardian-form { display: grid; gap: .45rem; margin-top: .75rem; }
+.guardian-form label { font-weight: 600; font-size: .9rem; }
 .trust { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .6rem; }
 .trust li { background: var(--card); border-left: 5px solid var(--safe); padding: .75rem 1rem; border-radius: 12px; color: var(--ink-soft); }
 .trust strong { color: var(--ink); }

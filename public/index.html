@@ -36,16 +36,41 @@
         <button id="btn-listen" class="btn btn-primary btn-xl" type="button">
           <span aria-hidden="true">🎙️</span> Listen to my call
         </button>
+        <button id="btn-message" class="btn btn-secondary btn-lg" type="button">
+          <span aria-hidden="true">📩</span> Check a message (SMS / WhatsApp)
+        </button>
         <div class="cta-secondary">
           <button id="btn-demo" class="btn btn-ghost" type="button"><span aria-hidden="true">▶</span> Watch a demo call</button>
           <button id="btn-type" class="btn btn-ghost" type="button"><span aria-hidden="true">⌨️</span> Type what they said</button>
         </div>
       </div>
 
+      <form id="message-form" class="message-form" hidden>
+        <label for="message-input" class="message-label">Paste the message you received</label>
+        <textarea id="message-input" rows="5" maxlength="2400" placeholder="e.g. Dear customer, your SBI account will be blocked today. Update KYC at…"></textarea>
+        <button class="btn btn-primary" type="submit">Check this message</button>
+        <p class="hint">Tip: on Android, add ScriptBreaker to your home screen, then long-press any message → Share → ScriptBreaker.</p>
+      </form>
+
       <div id="demo-picker" class="demo-picker" hidden>
         <p class="demo-title" id="demo-title">Pick a call to watch:</p>
         <div class="demo-list" role="group" aria-labelledby="demo-title"></div>
       </div>
+
+      <details class="guardian" id="guardian">
+        <summary><span aria-hidden="true">👨‍👩‍👧</span> Setting this up for your parent? <span class="guardian-time">1 minute</span></summary>
+        <form id="guardian-form" class="guardian-form">
+          <p>Do this once on <strong>their</strong> phone. When a scam is detected, one tap sends you a WhatsApp alert.</p>
+          <label for="g-name">Your name</label>
+          <input id="g-name" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Priya">
+          <label for="g-phone">Your WhatsApp number (with country code)</label>
+          <input id="g-phone" type="tel" maxlength="16" inputmode="tel" placeholder="e.g. 919876543210">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <p class="hint" id="guardian-status" role="status"></p>
+          <button id="btn-install" class="btn btn-ghost" type="button" hidden>📲 Add ScriptBreaker to the home screen</button>
+          <p class="hint">Then show them: <strong>tap the ScriptBreaker icon when a caller is scaring you</strong>. It starts listening straight away.</p>
+        </form>
+      </details>
 
       <ul class="trust" aria-label="Why ScriptBreaker">
         <li><strong>Real police never arrest anyone on a video call.</strong> There is no "digital arrest".</li>

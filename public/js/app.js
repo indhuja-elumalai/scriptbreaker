@@ -21,6 +21,11 @@ const VERDICT_TEXT = {
   watch: 'Be careful: warning signs',
   danger: 'This is a scam script. Hang up.',
 };
+const MESSAGE_VERDICT_TEXT = {
+  safe: 'No scam signs in this message',
+  watch: 'Be careful: warning signs',
+  danger: 'This message is a scam. Do not reply, click or call back.',
+};
 const SCAM_TYPE_LABEL = {
   digital_arrest: 'fake police / digital arrest', bank_kyc: 'bank or KYC scam',
   courier_parcel: 'courier or parcel scam', family_emergency: 'fake relative emergency',
@@ -56,14 +61,18 @@ function renderResult(result) {
   const prevVerdict = state.result?.verdict;
   state.result = result;
   el.verdict.className = `verdict verdict-${result.verdict}`;
-  el.verdictLabel.textContent = VERDICT_TEXT[result.verdict] ?? VERDICT_TEXT.watch;
+  const labels = state.mode === 'message' ? MESSAGE_VERDICT_TEXT : VERDICT_TEXT;
+  el.verdictLabel.textContent = labels[result.verdict] ?? labels.watch;
   el.verdictWhy.textContent = `${result.why} ${result.advice}`.trim();
   el.predictText.textContent = result.next_move;
   renderTracker(result);
 
   el.actions.hidden = result.verdict === 'safe';
-  const msg = `I am getting a suspicious call (${SCAM_TYPE_LABEL[result.scam_type] ?? 'scam call'}). ScriptBreaker says: ${result.why} Please call me now.`;
-  el.family.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  const what = state.mode === 'message' ? 'a suspicious message' : 'a suspicious call';
+  const msg = `I am getting ${what} (${SCAM_TYPE_LABEL[result.scam_type] ?? 'possible scam'}). ScriptBreaker says: ${result.why} Please call me now.`;
+  const g = loadGuardian();
+  el.family.href = `https://wa.me/${g?.phone ?? ''}?text=${encodeURIComponent(msg)}`;
+  el.family.textContent = g?.name ? `💬 Alert ${g.name} now` : '💬 Tell my family';
 
   if (result.prediction_hit && result.verdict !== 'safe') {
     el.hit.hidden = false;
@@ -166,6 +175,38 @@ function closeSession() {
   el.demoPicker.hidden = true;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+/* ---------------- Message check (paste or share) ---------------- */
+
+function checkMessage(raw) {
+  const text = String(raw ?? '').trim();
+  if (!text) return;
+  openSession('message', 'Checking a message');
+  el.verdictLabel.textContent = 'Checking…';
+  const parts = text.split(/(?<=[.!?\n])\s+/).map((p) => p.trim()).filter(Boolean).slice(0, 40);
+  parts.forEach((p) => addTurn('caller', p, { analyse: false }));
+  requestAnalysis();
+}
+
+/* ---------------- Guardian (family contact, stored only on this phone) ---------------- */
+
+function loadGuardian() {
+  try { return JSON.parse(localStorage.getItem('sb-guardian') ?? 'null'); } catch { return null; }
+}
+
+function saveGuardian(name, phone) {
+  const clean = { name: name.trim().slice(0, 40), phone: phone.replace(/\D/g, '').slice(0, 15) };
+  if (clean.phone.length < 10) return 'Please enter the number with country code, e.g. 919876543210.';
+  try { localStorage.setItem('sb-guardian', JSON.stringify(clean)); } catch { return 'Could not save on this browser.'; }
+  return `Saved. Alerts will go to ${clean.name || clean.phone} on WhatsApp.`;
+}
+
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  $('btn-install').hidden = false;
+});
 
 /* ---------------- Live listening ---------------- */
 
@@ -277,6 +318,32 @@ $('btn-demo').addEventListener('click', () => {
   if (!el.demoPicker.hidden) el.demoPicker.querySelector('button')?.focus();
 });
 $('btn-stop').addEventListener('click', closeSession);
+$('btn-message').addEventListener('click', () => {
+  const form = $('message-form');
+  form.hidden = !form.hidden;
+  if (!form.hidden) $('message-input').focus();
+});
+$('message-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  checkMessage($('message-input').value);
+});
+$('guardian-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  $('guardian-status').textContent = saveGuardian($('g-name').value, $('g-phone').value);
+});
+$('btn-install').addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $('btn-install').hidden = true;
+});
+const savedGuardian = loadGuardian();
+if (savedGuardian) {
+  $('g-name').value = savedGuardian.name ?? '';
+  $('g-phone').value = savedGuardian.phone ?? '';
+  $('guardian-status').textContent = `Alerts go to ${savedGuardian.name || savedGuardian.phone}.`;
+}
 el.typeForm.addEventListener('submit', (e) => {
   e.preventDefault();
   addTurn(el.typeSpeaker.value, el.typeInput.value);
@@ -288,6 +355,19 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el.sess
 renderTracker(null);
 loadReplays();
 loadMetrics();
+
+// Entry points: home-screen icon (?mode=listen), shortcut (?mode=message), or Android share sheet (?text=…).
+const params = new URLSearchParams(window.location.search);
+const shared = [params.get('title'), params.get('text'), params.get('url')].filter(Boolean).join('\n');
+if (shared) {
+  checkMessage(shared);
+} else if (params.get('mode') === 'message') {
+  $('message-form').hidden = false;
+  $('message-input').focus();
+} else if (params.get('mode') === 'listen') {
+  startListening();
+}
+if (window.location.search) window.history.replaceState(null, '', '/');
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 

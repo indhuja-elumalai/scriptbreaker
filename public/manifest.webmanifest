@@ -2,9 +2,19 @@
   "name": "ScriptBreaker",
   "short_name": "ScriptBreaker",
   "description": "Know the scammer's next line before they say it.",
-  "start_url": "/",
+  "start_url": "/?mode=listen",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f7f4ee",
   "theme_color": "#0f2742",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "shortcuts": [
+    { "name": "Listen to a call", "short_name": "Listen", "url": "/?mode=listen" },
+    { "name": "Check a message", "short_name": "Message", "url": "/?mode=message" }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
 }
