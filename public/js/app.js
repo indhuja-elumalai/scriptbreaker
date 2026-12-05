@@ -211,7 +211,7 @@ function checkMessage(raw) {
 const q = {
   sheet: $('sheet'), verdict: $('s-verdict'), next: $('s-next'), nextLabel: $('s-next-label'), hit: $('s-hit'),
   alert: $('s-alert'), alertT: $('s-alert-t'), call: $('s-1930'), number: $('s-number'), verify: $('s-verify'),
-  lang: $('q-lang'), title: $('q-title'), close: $('s-close'), say: $('q-say'), sayT: $('q-say-t'), heard: $('q-heard'), lostBtn: $('q-lost-btn'), lost: $('q-lost'), lostPanel: $('q-lost-panel'), lostTitle: $('q-lost-title'),
+  lang: $('q-lang'), title: $('q-title'), close: $('s-close'), auto: $('s-auto'), autoT: $('s-auto-t'), count: $('s-count'), cancel: $('s-cancel'), say: $('q-say'), sayT: $('q-say-t'), heard: $('q-heard'), lostBtn: $('q-lost-btn'), lost: $('q-lost'), lostPanel: $('q-lost-panel'), lostTitle: $('q-lost-title'),
 };
 const quickButtons = [...document.querySelectorAll('.quick-btn')];
 const t = () => STRINGS[getLang()] ?? STRINGS.en;
@@ -255,6 +255,44 @@ function renderSheet(result, prevVerdict) {
   const g = loadGuardian();
   q.verify.href = g?.phone ? `tel:+${g.phone}` : 'tel:';
   if (result.verdict !== prevVerdict && result.verdict !== 'safe') speak(`${q.verdict.textContent} ${q.next.textContent}`, getLang());
+  if (result.verdict === 'danger') startAutoAlert();
+}
+
+/**
+ * Automatic family alert: when a scam is confirmed and a family contact is saved,
+ * count down 5 seconds and open WhatsApp with the alert ready. The user can cancel.
+ * (A website cannot send messages silently; WhatsApp needs one final tap on Send.)
+ */
+let autoTimer = null;
+let autoDone = false;
+function startAutoAlert() {
+  const g = loadGuardian();
+  if (!g?.phone || autoDone || autoTimer) return;
+  let n = 5;
+  const name = g.name || 'your family';
+  const tick = () => {
+    q.count.textContent = String(n);
+    q.autoT.textContent = t().autoAlert.replace('{name}', name).replace('{n}', String(n));
+    if (n === 0) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      autoDone = true;
+      q.auto.hidden = true;
+      window.location.href = familyAlertHref();
+      return;
+    }
+    n -= 1;
+  };
+  q.auto.hidden = false;
+  q.cancel.textContent = t().cancel;
+  tick();
+  autoTimer = setInterval(tick, 1000);
+}
+function cancelAutoAlert() {
+  clearInterval(autoTimer);
+  autoTimer = null;
+  autoDone = true; // don't nag again in this session
+  q.auto.hidden = true;
 }
 
 let sayRec = null;
@@ -289,6 +327,10 @@ function sayIt() {
 }
 
 function resetQuick() {
+  clearInterval(autoTimer);
+  autoTimer = null;
+  autoDone = false;
+  q.auto.hidden = true;
   q.heard.hidden = true;
   q.sheet.classList.remove('min');
   quickButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
@@ -309,6 +351,7 @@ quickButtons.forEach((b) => b.addEventListener('click', () => {
   requestAnalysis();
 }));
 q.say.addEventListener('click', sayIt);
+q.cancel.addEventListener('click', (e) => { e.stopPropagation(); cancelAutoAlert(); });
 q.close.addEventListener('click', (e) => {
   e.stopPropagation();
   const min = q.sheet.classList.toggle('min');

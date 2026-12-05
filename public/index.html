@@ -133,6 +133,11 @@
           <button type="button" class="sheet-close" id="s-close" aria-label="Minimise result" aria-expanded="true">▾</button>
         </div>
         <p class="sheet-next"><span id="s-next-label">Next they will say</span>: <b id="s-next"></b></p>
+        <div class="auto-alert" id="s-auto" hidden role="alert">
+          <span class="auto-ring" aria-hidden="true"><b id="s-count">5</b></span>
+          <p id="s-auto-t">Alerting your family in 5 seconds…</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="s-cancel">Cancel</button>
+        </div>
         <p class="sheet-hit" id="s-hit" hidden>✓ Predicted. This is a scam script.</p>
         <div class="sheet-actions">
           <a class="btn btn-sos" id="s-alert" href="#" target="_blank" rel="noopener">🚨 <span id="s-alert-t">Alert my family</span></a>

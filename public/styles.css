@@ -506,3 +506,9 @@ body.quick-mode .session { padding-bottom: 300px; }
 .say-btn.on { background: var(--ink); color: #fff; }
 .say-btn.on span:first-child { animation: breathe 1s ease-in-out infinite; }
 .say-heard { margin: .5rem 0 0; font-size: .92rem; color: var(--ink-2); font-style: italic; }
+.auto-alert { display: flex; align-items: center; gap: .75rem; background: var(--danger); color: #fff; border-radius: 16px; padding: .65rem .8rem; animation: rise .3s var(--ease); }
+.auto-alert p { margin: 0; flex: 1; font-weight: 600; font-size: .95rem; }
+.auto-alert .btn { background: #fff; color: var(--ink); border: 0; }
+.auto-ring { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; display: grid; place-items: center; animation: spin 1s linear infinite; flex: none; }
+.auto-ring b { animation: spin 1s linear infinite reverse; font-size: 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }

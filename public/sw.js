@@ -1,5 +1,5 @@
 // Minimal offline shell so ScriptBreaker can be added to the home screen.
-const CACHE = 'scriptbreaker-v5';
+const CACHE = 'scriptbreaker-v6';
 const SHELL = ['/', '/how', '/setup', '/proof', '/styles.css', '/js/app.js', '/js/site.js', '/js/how.js', '/js/guardian.js', '/js/stages.js', '/js/pii.js', '/js/i18n.js', '/icon.svg', '/data/replays.json'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(
