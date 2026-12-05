@@ -41,9 +41,9 @@
       <p class="lead fade" style="--d:2">Scam calls follow a script. Put the call on speaker and ScriptBreaker shows where you are in it, and what they'll say next.</p>
 
       <div class="cta fade" style="--d:3">
-        <button id="btn-listen" class="btn btn-primary btn-xl" type="button">
-          <span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></span>
-          Listen to my call
+        <button id="btn-quick" class="btn btn-primary btn-xl" type="button">
+          <span class="mic" aria-hidden="true">☎</span>
+          Someone is calling me
           <span class="arrow" aria-hidden="true">→</span>
         </button>
         <button id="btn-message" class="btn btn-soft btn-xl" type="button">
@@ -52,6 +52,8 @@
         </button>
         <div class="cta-links">
           <button id="btn-demo" class="link" type="button"><span class="play" aria-hidden="true">▶</span> Watch a 20-second demo</button>
+          <span aria-hidden="true">·</span>
+          <button id="btn-listen" class="link" type="button">Listen with microphone</button>
           <span aria-hidden="true">·</span>
           <button id="btn-type" class="link" type="button">Type instead</button>
         </div>
@@ -89,6 +91,18 @@
         <div class="session-controls">
           <label class="switch"><input id="tts-toggle" type="checkbox" checked><span class="track" aria-hidden="true"></span> Read aloud</label>
           <button id="btn-stop" class="btn btn-ghost btn-sm" type="button">Stop</button>
+        </div>
+      </div>
+
+      <div class="quick" id="quick" hidden>
+        <p class="quick-title">Tap everything the caller said</p>
+        <div class="quick-grid">
+          <button type="button" class="quick-btn" data-line="This is the police, CBI, customs or bank calling you."><span aria-hidden="true">👮</span>Police, CBI or bank</button>
+          <button type="button" class="quick-btn" data-line="It's me, your son or daughter. I am in trouble, there was an accident."><span aria-hidden="true">👪</span>"It's me, your child"</button>
+          <button type="button" class="quick-btn" data-line="You are in trouble. There is an arrest warrant, a case is registered, your account will be blocked."><span aria-hidden="true">⚠️</span>Arrest, case or blocked</button>
+          <button type="button" class="quick-btn" data-line="Do not tell your family. Stay on the video call. This is confidential."><span aria-hidden="true">🤫</span>"Don't tell anyone"</button>
+          <button type="button" class="quick-btn" data-line="Transfer money now, pay a fine or send the money to this account."><span aria-hidden="true">💸</span>Send money</button>
+          <button type="button" class="quick-btn" data-line="Share the OTP and your Aadhaar and bank details, and install this app."><span aria-hidden="true">🔢</span>OTP, Aadhaar or an app</button>
         </div>
       </div>
 

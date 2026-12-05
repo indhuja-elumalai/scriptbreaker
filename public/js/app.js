@@ -155,6 +155,9 @@ function addTurn(speaker, rawText, { analyse = true } = {}) {
 
 function openSession(mode, label) {
   stopAll();
+  document.getElementById('quick').hidden = mode !== 'quick';
+  document.querySelector('.transcript-wrap').hidden = mode === 'quick';
+  document.querySelectorAll('.quick-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   Object.assign(state, { turns: [], result: null, previous: null, mode });
   el.transcript.innerHTML = '';
   el.interim.textContent = '';
@@ -276,6 +279,16 @@ function playReplay(replay) {
 /* ---------------- Wire up ---------------- */
 
 $('btn-listen').addEventListener('click', startListening);
+$('btn-quick').addEventListener('click', () => {
+  openSession('quick', 'Quick check');
+  el.verdictLabel.textContent = 'Tap what the caller said';
+  el.verdictWhy.textContent = 'No typing needed. Keep the call going on speaker if you like.';
+});
+document.querySelectorAll('.quick-btn').forEach((b) => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-pressed') === 'true') return;
+  b.setAttribute('aria-pressed', 'true');
+  addTurn('caller', b.dataset.line);
+}));
 $('btn-type').addEventListener('click', () => { openSession('type', 'Type what the caller says'); el.typeInput.focus(); });
 $('btn-demo').addEventListener('click', () => {
   el.demoPicker.hidden = !el.demoPicker.hidden;
@@ -312,6 +325,8 @@ if (shared) {
   $('message-input').focus();
 } else if (params.get('mode') === 'listen') {
   startListening();
+} else if (params.get('mode') === 'quick') {
+  $('btn-quick').click();
 } else if (params.get('demo')) {
   el.demoPicker.hidden = false;
   el.demoPicker.scrollIntoView({ behavior: 'smooth', block: 'center' });

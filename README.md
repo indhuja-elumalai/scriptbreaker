@@ -29,11 +29,13 @@ Steps 2 to 5 are exactly the brief's **hook**: official-sounding names, threats,
 **Why scripts, not voices:** AI-cloned voices and deepfake faces keep getting more convincing, so detectors that judge *how a caller sounds* are in an arms race they will lose. The *script* can't change: to get money, the scammer still has to claim authority, create fear, isolate you and ask for payment. ScriptBreaker watches what is said, so a perfect voice clone of your son is caught as easily as a bad one.
 
 ## How people use it
-1. **Family sets it up once (1 minute):** on a parent's phone, save your WhatsApp number and add ScriptBreaker to the home screen.
-2. **During a call:** tap the icon. It opens straight into listening. Put the call on speaker.
+1. **Family sets it up once (1 minute):** on a parent's phone, add ScriptBreaker to the home screen and save your WhatsApp number (`/setup`).
+2. **During a call, on the same phone:** tap the shield icon. It opens **Quick check**: six big buttons ("Police, CBI or bank", "Don't tell anyone", "Send money"…). They tap what the caller said. No typing, no microphone, and it works while the call carries on.
 3. **For a message:** long-press it → **Share → ScriptBreaker** (Android), or paste it.
-4. The screen shows a **verdict** (green / amber / red), the **5-step tracker**, and the **predicted next move**, read aloud as well.
-5. One tap: **Call 1930**, **Alert my family on WhatsApp**, or **Report at cybercrime.gov.in**.
+4. **Live listening** (optional): for video-call scams on a laptop or a second phone, **Listen with microphone** transcribes the caller automatically.
+5. The screen shows a **verdict** (green / amber / red), the **5-step tracker** and the **predicted next move**, read aloud as well. Then one tap: **Call 1930**, **Alert my family on WhatsApp** or **Report**.
+
+Why Quick check: phones don't let a website hear an ongoing phone call, and many elderly users can't type quickly under pressure. Tapping what they heard works on any phone, mid-call.
 
 Judges: tap **Watch a demo call** on the home page to see the full flow in about 20 seconds, no microphone needed.
 
