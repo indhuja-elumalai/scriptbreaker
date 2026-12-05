@@ -292,7 +292,9 @@ async function loadMetrics() {
     if (!res.ok) return;
     const m = await res.json();
     const g = m.gemini ?? m.rules;
-    $('proof-lead').textContent = `We replayed ${m.total} phone conversations (${m.scam_count} scams, ${m.legit_count} genuine calls) turn by turn through ScriptBreaker.`;
+    $('proof-lead').textContent = m.gemini
+      ? `We replayed ${m.total} phone conversations (${m.scam_count} scams, ${m.legit_count} genuine calls) turn by turn through ScriptBreaker.`
+      : `We replayed ${m.total} phone conversations (${m.scam_count} scams, ${m.legit_count} genuine calls) turn by turn through ScriptBreaker's offline engine, the safety net that answers even when the AI is unreachable. Gemini adds understanding on top: it reads context, not just keywords, which is what stops real bank calls being flagged.`;
     const cards = [
       [pct(g.detection_rate), 'of scam calls caught'],
       [`${g.avg_lead_turns.toFixed(1)}`, 'turns of warning before the money or OTP demand'],

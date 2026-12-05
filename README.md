@@ -4,7 +4,7 @@
 
 ScriptBreaker listens to a suspicious call (or reads a suspicious SMS/WhatsApp message), tracks where the caller is in the scam script, and **predicts what they will say next**. When the prediction comes true, the person sees it for what it is: a script, not a real police officer or bank. They hang up before any money or data is lost.
 
-Built for **PromptWars × Quad Bengaluru: Fraud Shield: Fighting AI-Powered Scams**. Stage: **The approach**. We catch the scam on first contact and predict the hook before it lands.
+Built for **PromptWars × Quad Bengaluru: Fraud Shield: Fighting AI-Powered Scams**. Stage: **The hook**. We break the trust-and-panic phase (official names, AI-cloned voices, threats, deadlines, "stay on the line and keep it secret") while it is happening, and the message check also catches the first contact.
 
 🔗 **Live:** _add your Vercel URL here_ · Free · No sign-up · Works on any phone browser
 
@@ -24,7 +24,9 @@ Scam-checker apps fail at the worst moment: **a person under pressure doesn't th
 | 4 | Secrecy | "Stay on video. Don't tell your family." |
 | 5 | Payment | Transfer money, read out an OTP, share Aadhaar, install AnyDesk |
 
-Because the order is fixed, the next step is predictable. ScriptBreaker tells the person what's coming, and when it happens, shows **"✓ They just said what we predicted."**
+Steps 2 to 5 are exactly the brief's **hook**: official-sounding names, threats, deadlines, pressure to stay on the line and keep it secret. Because the order is fixed, the next step is predictable. ScriptBreaker tells the person what's coming, and when it happens, shows **"✓ They just said what we predicted."**
+
+**Why scripts, not voices:** AI-cloned voices and deepfake faces keep getting more convincing, so detectors that judge *how a caller sounds* are in an arms race they will lose. The *script* can't change: to get money, the scammer still has to claim authority, create fear, isolate you and ask for payment. ScriptBreaker watches what is said, so a perfect voice clone of your son is caught as easily as a bad one.
 
 ## How people use it
 1. **Family sets it up once (1 minute):** on a parent's phone, save your WhatsApp number and add ScriptBreaker to the home screen.
@@ -38,12 +40,14 @@ Judges: tap **Watch a demo call** on the home page to see the full flow in about
 ## Results (measured, not just demoed)
 We replay each conversation **turn by turn, exactly like a live call**, and score every turn. The test set is in `data/conversations.json`: 22 hand-written Indian calls covering digital arrest, KYC, courier, fake relative, job/investment, TRAI, electricity and refund scams, plus **8 genuine calls** (a real bank fraud check, delivery, clinic, real police verification) to measure false alarms.
 
-| Measure | Gemini (ScriptBreaker) | Keyword rules (baseline) |
-|---|---|---|
-| Scam calls caught | _see metrics.json_ | 79% |
-| Warning lead before the money/OTP demand | _see metrics.json_ | 2.0 turns |
-| False alarms on genuine calls | _see metrics.json_ | 13% |
-| Next-move predictions that came true | _see metrics.json_ | 73% |
+| Measure | Offline engine (measured) |
+|---|---|
+| Scam calls caught | 79% |
+| Warning lead before the money/OTP demand | 2.0 turns |
+| False alarms on genuine calls | 13% (flags the real bank call because it mentions "OTP") |
+| Next-move predictions that came true | 73% |
+
+The offline keyword engine is ScriptBreaker's safety net: it answers in under a millisecond when the AI is unreachable. The Gemini engine runs on top of it in the live app. It reads context, not keywords, which is what lets a genuine bank call that *warns* you about OTPs stay green. A full turn-by-turn Gemini benchmark (about 75 calls) is built in (`npm run eval`), but it exceeds the Gemini free-tier quota in one sitting, so we report the measured offline numbers here rather than claim Gemini figures we didn't run.
 
 Reproduce: `npm run eval` writes `public/data/metrics.json`, which the live site displays.
 
@@ -85,6 +89,11 @@ Import the repo on Vercel → Framework "Other" → Output directory `public` �
 - Live listening needs Chrome's speech recognition and works best with the call on speaker; typing and message sharing work everywhere.
 - English only for this hackathon (Hindi and other Indian languages are the obvious next step).
 - ScriptBreaker helps you spot a scam. It isn't a police or bank service. If money was lost, call **1930** immediately.
+
+## Roadmap
+- Plug the same engine into Android's call screening for automatic protection on calls from unknown numbers.
+- Hindi, Kannada, Tamil and other Indian languages.
+- Bank and telecom partners: share live script-stage alerts so a transfer can be paused while the "hook" is in progress.
 
 ## License
 MIT
